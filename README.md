@@ -37,8 +37,16 @@ metadata/     clearplus_metadata.json   program, data elements, option sets, sec
               clearplus_config.json     app configuration, loaded into dataStore clearplus/config
               clearplus_test_events.json  8 test assessments (optional, for demos)
 generator/    master.py (questionnaire source of truth), build.py (metadata + config generator), i18n/ (translations)
-docs/         Implementation guide, questionnaire master (xlsx), reference/ (original CLEAR+ tool files)
+docs/         User guideline (md, pdf), implementation guide, questionnaire master (xlsx), reference/ (original CLEAR+ tool files)
 ```
+
+## Documentation
+
+| Document | For whom |
+|---|---|
+| [User guideline](docs/CLEAR_plus_user_guideline.md) ([PDF](docs/CLEAR_plus_user_guideline.pdf)) | Facility teams, regional and national users, administrators: entering an assessment, reading results, reports and export, AI recommendations, languages |
+| [Implementation guide](docs/CLEAR_plus_DHIS2_implementation_guide.md) | DHIS2 administrators and developers: metadata, scoring rules, report templates, AI route, translations, questionnaire changes |
+| [Questionnaire master](docs/CLEAR_plus_master_v1.0.xlsx) | Technical reviewers: every item with its module, hazards, WHO component, cost, owner and red-flag status |
 
 ## Install on a DHIS2 server
 
@@ -72,7 +80,6 @@ python generator/i18n/extract.py && python generator/i18n/make_ui.py   # only af
 
 Then import the new metadata and upload the new config in the app's Settings. Item UIDs are derived from item codes, so existing data stays linked.
 
-See [docs/CLEAR_plus_DHIS2_implementation_guide.md](docs/CLEAR_plus_DHIS2_implementation_guide.md) for scoring rules, report templates, AI settings and the pre-pilot checklist.
 
 ## Notes
 
