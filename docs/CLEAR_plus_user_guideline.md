@@ -6,6 +6,8 @@ Dec 15, 2026 · @Arafat
 
 CLEAR+ measures how ready a health facility is for climate shocks and emergencies, and turns the answers into scores, red flags and an action plan. Data is entered in the DHIS2 **Capture** app (program *CLEAR+ Facility Climate and Emergency Readiness Assessment*). Results are read in the **CLEAR+ Readiness** app (`/apps/clearplus`). The pilot runs on the Djibouti demo server (DHIS2 2.43), questionnaire version 1.0.0-pilot, app version 1.2.0, in English, French and Arabic. The app is submitted to the DHIS2 App Hub (pending approval); the app, metadata and guides are on GitHub at alkhshbia/clear\_plus.
 
+> **Demonstration data only.** The 8 assessments on the Djibouti demo server, and every score, red flag, map and AI text shown from them, are dummy data created to demonstrate the app. They do not describe any real health facility and must be deleted before the pilot.
+
 | Role | Main tasks | Where |
 | --- | --- | --- |
 | Facility assessment team | Complete one assessment per facility; confirm the action plan | Capture app; Facility report |

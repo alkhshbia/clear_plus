@@ -16,7 +16,7 @@ The app is available in English, French and Arabic.
 | **DHIS2 App Hub** | [CLEAR+ Readiness](https://apps.dhis2.org/app/868c7d6a-2869-4cfe-833a-d8dbd32ef533) by WHO EMRO. Submitted 15 Dec 2026 and waiting for approval by the DHIS2 core team; the link works once the app is approved. |
 | **App version** | 1.2.0 · DHIS2 2.41 or later (tested on 2.43.1) |
 | **Questionnaire** | 1.0.0-pilot · 207 rated items and 79 context fields in 9 modules |
-| **Pilot** | Djibouti demo server |
+| **Pilot** | Djibouti demo server, with dummy demonstration data only (8 fictitious assessments) |
 
 ## What the app shows
 
@@ -28,6 +28,18 @@ The app is available in English, French and Arabic.
 - Maps with a basemap, regional and sub-area borders, and shading by score
 - Optional AI-assisted recommendations from OpenAI, Claude, DeepSeek or a local LLM. Calls go through a DHIS2 route, so the API key stays on the server. Recommendations are kept for each language and translated automatically.
 
+## Screenshots
+
+> **Demonstration data only.** All screenshots come from the Djibouti demo server and show **8 dummy assessments** created to demonstrate the app. Facility scores, red flags, hazards and AI text in them are fictitious and do not describe any real health facility.
+
+| | |
+|---|---|
+| <img src="docs/screenshots/01-policy-brief-national.jpg" alt="Policy brief, national level: key findings and headline numbers" width="420"><br><sub>Policy brief, national level: key findings and headline numbers</sub> | <img src="docs/screenshots/02-map-and-hazards.jpg" alt="Map shaded by readiness, readiness by module, priority hazards" width="420"><br><sub>Map shaded by readiness, readiness by module, priority hazards</sub> |
+| <img src="docs/screenshots/03-export-menu.jpg" alt="Export to PDF or Word, booklets and the full national + regional report" width="420"><br><sub>Export to PDF or Word, booklets and the full national + regional report</sub> | <img src="docs/screenshots/04-facility-report.jpg" alt="Facility report: score, band, module and WHO component scores" width="420"><br><sub>Facility report: score, band, module and WHO component scores</sub> |
+| <img src="docs/screenshots/05-facility-action-plan.jpg" alt="Prioritised facility action plan (red-flag actions highlighted)" width="420"><br><sub>Prioritised facility action plan (red-flag actions highlighted)</sub> | <img src="docs/screenshots/06-ai-recommendations.jpg" alt="AI-assisted recommendations, saved into the report" width="420"><br><sub>AI-assisted recommendations, saved into the report</sub> |
+| <img src="docs/screenshots/07-french-policy-brief.jpg" alt="French interface and report" width="420"><br><sub>French interface and report</sub> | <img src="docs/screenshots/08-arabic-facility-report.jpg" alt="Arabic interface and report (right-to-left)" width="420"><br><sub>Arabic interface and report (right-to-left)</sub> |
+| <img src="docs/screenshots/09-interface-translations.jpg" alt="Interface translation editor (Settings)" width="420"><br><sub>Interface translation editor (Settings)</sub> | |
+
 ## Repository layout
 
 ```
@@ -35,7 +47,7 @@ app/          CLEAR+ Readiness app source (classic DHIS2 web app, manifest.webap
 release/      Installable app zip (clearplus-app-1.2.0.zip)
 metadata/     clearplus_metadata.json   program, data elements, option sets, sections, rules, translations (fr, ar)
               clearplus_config.json     app configuration, loaded into dataStore clearplus/config
-              clearplus_test_events.json  8 test assessments (optional, for demos)
+              clearplus_test_events.json  8 dummy assessments for demonstration only (fictitious data)
 generator/    master.py (questionnaire source of truth), build.py (metadata + config generator), i18n/ (translations)
 docs/         User guideline (md, pdf), implementation guide, questionnaire master (xlsx), reference/ (original CLEAR+ tool files)
 ```
@@ -82,6 +94,8 @@ Then import the new metadata and upload the new config in the app's Settings. It
 
 
 ## Notes
+
+- The data shown on the Djibouti demo server and in the screenshots are dummy data, created only to demonstrate the app. Delete the 8 test assessments (comment “TEST DATA”) before any pilot.
 
 - The French and Arabic translations need review by native speakers before country use.
 - AI-generated recommendations are drafts that require technical review. Only computed summaries are sent to the AI provider; respondent names are never sent.

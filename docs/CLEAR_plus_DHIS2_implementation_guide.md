@@ -12,7 +12,7 @@ Server: https://play.hispmena.org/djibouti (DHIS2 2.43.1) · Questionnaire versi
 | Program rules | Hide hospital-only items for primary care, primary-care-only items for hospitals, inpatient items when there are no inpatient services, radiation items when there is no radiology |
 | dataStore | `clearplus/config` (questionnaire, tags, scoring, red flags, recommendation templates) · `clearplus/templates` (custom report templates) · `clearplus/theme` and `clearplus/map-settings` (look and map) · `clearplus/ai-settings` (provider, model, language; no keys) · `clearplus/ai-notes` (saved AI text per scope) |
 | App | CLEAR+ Readiness (`/apps/clearplus`): Reports (template × level × region/facility), Settings (map and look, AI provider, configuration) |
-| Test data | 8 events on 2026-12-08 at Abaytou, Acina, Adaillou, Ali Addeh, Allailou, CMH Arta, As Eyla and Al Rahma, comment “TEST DATA … delete before pilot” |
+| Test data | 8 events on 2026-12-08 at Abaytou, Acina, Adaillou, Ali Addeh, Allailou, CMH Arta, As Eyla and Al Rahma, comment “TEST DATA … delete before pilot”. These are dummy data for demonstration only; they describe no real facility. |
 
 ## Reports and export (v1.1)
 
