@@ -1,0 +1,12 @@
+{
+  "version": "1.2.0",
+  "name": "CLEAR+ Readiness",
+  "description": "CLEAR+ readiness reports: configurable templates for policy makers, operational and province levels, facility reports, maps with basemaps, PDF and Word export, and AI-assisted recommendations. Driven by the clearplus dataStore.",
+  "launch_path": "index.html",
+  "appType": "APP",
+  "short_name": "clearplus",
+  "icons": { "48": "icon.png", "128": "icon.png" },
+  "developer": { "name": "WHO EMRO", "url": "https://www.emro.who.int" },
+  "default_locale": "en",
+  "activities": { "dhis": { "href": "*" } }
+}

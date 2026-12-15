@@ -1,2 +1,82 @@
-# clear_plus
-Clear Plus project repository
+<p align="center"><img src="docs/logo.png" width="96" alt="CLEAR+ logo"></p>
+
+# CLEAR+ on DHIS2
+
+CLEAR+ (Climate and Emergency Readiness of health facilities) is the WHO EMRO adaptation of the WHO facility readiness checklist, implemented in DHIS2. This repository holds:
+
+- the standard questionnaire,
+- the DHIS2 metadata,
+- the CLEAR+ Readiness app (reports, maps, action plans and AI-assisted recommendations),
+- the guides.
+
+The app is available in English, French and Arabic.
+
+| | |
+|---|---|
+| **DHIS2 App Hub** | [CLEAR+ Readiness](https://apps.dhis2.org/app/868c7d6a-2869-4cfe-833a-d8dbd32ef533) by WHO EMRO. Submitted 15 Dec 2026 and waiting for approval by the DHIS2 core team; the link works once the app is approved. |
+| **App version** | 1.2.0 · DHIS2 2.41 or later (tested on 2.43.1) |
+| **Questionnaire** | 1.0.0-pilot · 207 rated items and 79 context fields in 9 modules |
+| **Pilot** | Djibouti demo server |
+
+## What the app shows
+
+- Readiness score and band for each facility, region and the whole country, by module and by WHO component
+- Red flags (critical gaps) and readiness for each priority hazard: heat, floods, drought, dust storms and more
+- Calculated indicators: WASH service levels (JMP), stock-outs, equipment, bed occupancy, energy use and emissions
+- An automatic, prioritised action plan, with requests to district and national level
+- Report templates for policy makers, operational teams, provinces and facilities, all editable. Export to PDF or Word, including a full national plus subnational report.
+- Maps with a basemap, regional and sub-area borders, and shading by score
+- Optional AI-assisted recommendations from OpenAI, Claude, DeepSeek or a local LLM. Calls go through a DHIS2 route, so the API key stays on the server. Recommendations are kept for each language and translated automatically.
+
+## Repository layout
+
+```
+app/          CLEAR+ Readiness app source (classic DHIS2 web app, manifest.webapp)
+release/      Installable app zip (clearplus-app-1.2.0.zip)
+metadata/     clearplus_metadata.json   program, data elements, option sets, sections, rules, translations (fr, ar)
+              clearplus_config.json     app configuration, loaded into dataStore clearplus/config
+              clearplus_test_events.json  8 test assessments (optional, for demos)
+generator/    master.py (questionnaire source of truth), build.py (metadata + config generator), i18n/ (translations)
+docs/         Implementation guide, questionnaire master (xlsx), reference/ (original CLEAR+ tool files)
+```
+
+## Install on a DHIS2 server
+
+1. **Import the metadata.** In the Import/Export app, choose *Metadata import* and import `metadata/clearplus_metadata.json`. Run a dry run first, then *Create and update*. The import contains no organisation units: assign the program to your facilities afterwards in the Maintenance app.
+2. **Install the app.** Either install *CLEAR+ Readiness* from the App Hub (App Management) once it is approved, or upload `release/clearplus-app-1.2.0.zip` in App Management.
+3. **Load the configuration.** Open CLEAR+ Readiness → Settings → *Upload config* and choose `metadata/clearplus_config.json`. You can also PUT it to `/api/dataStore/clearplus/config`.
+4. **Optional: AI provider.** In Settings → AI provider, choose the provider and model and enter the key. The app creates a DHIS2 route with a 60-second timeout.
+5. **Data entry.** Facilities enter assessments in the Capture app, under the program *CLEAR+ Facility Climate and Emergency Readiness Assessment*.
+
+## Languages
+
+| What | Where it lives | Who edits it, and how |
+|---|---|---|
+| Questions, options, form sections | DHIS2 metadata translations (`fr`, `ar`) | Maintenance or Translations app |
+| Item wording in reports | Same DHIS2 translations, read by the app | Same as above |
+| App interface and report text | Built-in dictionary, plus dataStore overrides `clearplus/i18n-fr` and `clearplus/i18n-ar` | CLEAR+ app → Settings → Edit interface translations |
+
+- **Data collectors:** they see the form in their language when their DHIS2 database language is set to French or Arabic.
+- **App and reports:** these follow each user's interface language. The selector in the app's top bar overrides it.
+
+## Changing the questionnaire
+
+```bash
+# 1. edit generator/master.py (never reuse or renumber an item ID)
+# 2. add the French and Arabic wording to generator/i18n/items_*.py
+# 3. optional: keep translations edited on the server
+#    (app Settings → "Download questionnaire translations" → save as generator/i18n/dhis2_overrides.json)
+python generator/build.py out          # writes out/clearplus_metadata.json and out/clearplus_config.json
+python generator/i18n/extract.py && python generator/i18n/make_ui.py   # only after app text changes
+```
+
+Then import the new metadata and upload the new config in the app's Settings. Item UIDs are derived from item codes, so existing data stays linked.
+
+See [docs/CLEAR_plus_DHIS2_implementation_guide.md](docs/CLEAR_plus_DHIS2_implementation_guide.md) for scoring rules, report templates, AI settings and the pre-pilot checklist.
+
+## Notes
+
+- The French and Arabic translations need review by native speakers before country use.
+- AI-generated recommendations are drafts that require technical review. Only computed summaries are sent to the AI provider; respondent names are never sent.
+
+Developed by WHO EMRO (Information Systems and Digital Health).
