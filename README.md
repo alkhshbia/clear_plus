@@ -13,7 +13,7 @@ The app is available in English, French and Arabic.
 
 | | |
 |---|---|
-| **DHIS2 App Hub** | [CLEAR+ Readiness](https://apps.dhis2.org/app/868c7d6a-2869-4cfe-833a-d8dbd32ef533) by WHO EMRO. Submitted 15 Dec 2026 and waiting for approval by the DHIS2 core team; the link works once the app is approved. |
+| **DHIS2 App Hub** | [CLEAR+ Readiness](https://apps.dhis2.org/app/868c7d6a-2869-4cfe-833a-d8dbd32ef533) by WHO EMRO. Version 1.2.1 was submitted on 19 Dec 2026, after the review of 1.2.0, and is waiting for approval by the DHIS2 core team; the link works once the app is approved. |
 | **App version** | 1.2.1 · DHIS2 2.41 to 2.43 (version 1.2.0 was tested on 2.43.1; testing of 1.2.1 on 2.41, 2.42 and 2.43 is pending) |
 | **Questionnaire** | 1.0.0-pilot · 207 rated items and 79 context fields in 9 modules |
 | **Pilot** | Djibouti demo server, with dummy demonstration data only (8 fictitious assessments) |
