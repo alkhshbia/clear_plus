@@ -1,0 +1,29 @@
+{
+  "name": "clearplus",
+  "version": "1.2.1",
+  "private": true,
+  "description": "CLEAR+ Readiness app for DHIS2",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "audit": "npm audit --audit-level=high"
+  },
+  "dependencies": {
+    "@dhis2-ui/header-bar": "10.23.0",
+    "@dhis2/app-runtime": "3.18.0",
+    "@dhis2/d2-i18n": "1.2.0",
+    "docx": "9.18.0",
+    "html2canvas": "1.4.1",
+    "jspdf": "4.2.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "styled-jsx": "4.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "overrides": {
+    "loader-utils": "1.4.2"
+  }
+}

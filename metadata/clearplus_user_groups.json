@@ -1,0 +1,31 @@
+{
+ "userGroups": [
+  {
+   "id": "PcEfKTZijtc",
+   "code": "CLEARPLUS_ADMIN",
+   "name": "CLEAR+ Administrators",
+   "sharing": {
+    "public": "r-------",
+    "external": false
+   }
+  },
+  {
+   "id": "fEzdwsf35fM",
+   "code": "CLEARPLUS_DATA_ENTRY",
+   "name": "CLEAR+ Data entry",
+   "sharing": {
+    "public": "r-------",
+    "external": false
+   }
+  },
+  {
+   "id": "dWFY46CPiF3",
+   "code": "CLEARPLUS_VIEWER",
+   "name": "CLEAR+ Viewers",
+   "sharing": {
+    "public": "r-------",
+    "external": false
+   }
+  }
+ ]
+}

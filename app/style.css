@@ -1,13 +1,13 @@
 :root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e6ea;--bg:#f6f7f9;--card:#fff;--accent:#0f6e56;--accent2:#1d4f91;
 --low:#c0392b;--dev:#e0a100;--good:#2e8b57;--na:#b0b7c0;--lowbg:#fbebeb;--devbg:#fdf3dc;--goodbg:#e5f4e4;--font:'Segoe UI',-apple-system,Roboto,Arial,sans-serif}
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 var(--font);color:var(--ink);background:var(--bg)}
-.topbar{display:flex;align-items:center;justify-content:space-between;background:var(--accent);color:#fff;padding:10px 20px;position:sticky;top:0;z-index:20}
-.brand .logo{font-weight:700;font-size:18px;margin-right:10px}.brand .sub{opacity:.85}
-nav button{background:transparent;border:0;color:#fff;padding:8px 14px;font:inherit;cursor:pointer;border-radius:6px;opacity:.85}
-nav button.active,nav button:hover{background:rgba(255,255,255,.18);opacity:1}
+.appnav{display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line);padding:0 20px;min-height:44px;position:sticky;top:0;z-index:20}
+.brand .logo{font-weight:700;font-size:16px;margin-right:10px;color:var(--accent)}.brand .sub{color:var(--muted)}.in-shell .brand{display:none}
+nav button{background:transparent;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:11px 14px 8px;font:inherit;cursor:pointer}
+nav button.active,nav button:hover{color:var(--accent);border-bottom-color:var(--accent)}[hidden]{display:none!important}
 #app{padding:16px 20px;max-width:1200px;margin:0 auto}
 .loading,.empty{padding:40px;text-align:center;color:var(--muted)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:sticky;top:52px;z-index:10}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:sticky;top:44px;z-index:10}
 .toolbar label,.form label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
 .form{display:grid;gap:10px}.form .row label{flex:1;min-width:110px}
 .tb-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
@@ -75,7 +75,7 @@ dialog::backdrop{background:rgba(15,23,42,.35)}
 #export-stage{position:absolute;left:-12000px;top:0;width:1100px;background:#fff;padding:10px}
 #export-stage .card{break-inside:avoid}#export-stage .map-ctl{display:none}
 @media print{.no-print{display:none!important}body{background:#fff}#app{padding:0;max-width:none}.card{break-inside:avoid;border-color:#ccc}.pb-print{break-before:page}
- .topbar{display:none}.g2{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(5,1fr)}}
+ .appnav{display:none}.g2{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(5,1fr)}}
 
 /* markdown */
 .md{line-height:1.55}.md h4{font-size:15px;color:var(--accent2);margin:14px 0 6px}.md h5,.md h6{font-size:14px;color:var(--accent2);margin:12px 0 4px}
@@ -94,8 +94,7 @@ dialog::backdrop{background:rgba(15,23,42,.35)}
 .menu-list .menu-strong{border-top:1px solid var(--line);font-weight:600;color:var(--accent)}
 dialog#full-dlg{width:min(560px,94vw);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 /* ---- language switch, translation editor, right-to-left (Arabic) ---- */
-.lang-switch{margin-inline-start:12px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:4px 6px;font:inherit}
-.lang-switch option{color:#111}
+.lang-switch{margin-inline-start:12px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font:inherit}
 .tr-wrap{max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:6px;margin:8px 0}
 .tr-tbl td:first-child{width:45%;color:#333}.tr-tbl textarea{width:100%;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;padding:4px 6px;resize:vertical}
 .tr-tbl textarea.edited{border-color:var(--accent);background:#f3faf7}
@@ -109,3 +108,4 @@ dialog#full-dlg{width:min(560px,94vw);border:1px solid var(--line);border-radius
 [dir=rtl] .tr-tbl td:first-child{text-align:left}
 .cmap{direction:ltr}
 [dir=rtl] .menu-list{right:auto;left:0}
+.settings{align-items:start}.settings .card{height:auto}

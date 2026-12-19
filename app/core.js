@@ -3,8 +3,8 @@
 (function () {
 'use strict';
 const S = {
-  base: '', cfg: null, deByCode: {}, codeByDe: {}, ous: {}, regions: {}, geo: {}, events: [], latest: [], results: {}, missing: [],
-  aiSettings: null, templates: [], theme: null, mapSettings: null, aiNotes: {}, aiDraft: {},
+  base: '', cfg: null, deByCode: {}, codeByDe: {}, ous: {}, regions: {}, events: [], latest: [], results: {}, missing: [],
+  aiSettings: null, templates: [], theme: null, mapSettings: null, aiNotes: {}, aiDraft: {}, authorities: [], levels: { region: 2, sub: 3 }, geo: { region: [], sub: [] }, geoLoaded: {}, geoReady: {}, truncated: false, aiTr: {}, version: 0,
   view: { template: 'policy-brief', scope: 'national', region: '', facilityEvent: '', type: '' },
 };
 const DEFAULT_THEME = { orgName: 'World Health Organization · Eastern Mediterranean Region', reportTitle: 'CLEAR+ Climate and Emergency Readiness of Health Facilities',
@@ -13,6 +13,43 @@ const DEFAULT_MAP = { basemap: 'esri-gray', customUrl: '', customAttribution: ''
   subBorderColor: '#94a3b8', subBorderWidth: 0.7, regionFill: 'score', fillOpacity: 0.35, pointSize: 7, showLabels: true, height: 420, showUnassessed: true };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* ---- validation of stored look settings. Values come from the dataStore, so they are checked when loaded, before saving, and escaped when written to HTML. */
+const hexColor = (v, d) => /^#[0-9a-f]{6}$/i.test(v) ? String(v) : d;
+const clampNum = (v, min, max, d) => { const n = typeof v === 'string' && !v.trim() ? NaN : Number(v); return typeof v === 'object' || !Number.isFinite(n) ? d : Math.min(max, Math.max(min, n)); };
+const text = (v, d, max = 300) => typeof v === 'string' ? v.slice(0, max) : d;
+const FONTS = ['Segoe UI', 'Arial', 'Calibri', 'Georgia', 'Roboto', 'Tahoma', 'Noto Sans Arabic'];
+/* tile URL: absolute http(s) address with {z}, {x} and {y}, and no quotes, spaces or angle brackets */
+function tileUrl(v) {
+  if (typeof v !== 'string' || v.length > 1000 || /[\s"'<>`\\]/.test(v) || !['{z}', '{x}', '{y}'].every(p => v.includes(p))) return '';
+  try { return /^https?:$/.test(new URL(v.replace(/[{}]/g, '')).protocol) ? v : ''; } catch (e) { return ''; }
+}
+function cleanMap(m) {
+  m = m && typeof m === 'object' ? m : {}; const D = DEFAULT_MAP, url = tileUrl(m.customUrl);
+  let basemap = Object.prototype.hasOwnProperty.call(window.CLR.map.BASEMAPS, m.basemap) ? m.basemap : D.basemap; if (basemap === 'custom' && !url) basemap = D.basemap;
+  return { basemap, customUrl: url, customAttribution: text(m.customAttribution, ''), opacity: clampNum(m.opacity, 0.1, 1, D.opacity),
+    borderLevels: Array.isArray(m.borderLevels) && m.borderLevels.includes(3) ? [2, 3] : [2], borderColor: hexColor(m.borderColor, D.borderColor), borderWidth: clampNum(m.borderWidth, 0, 10, D.borderWidth),
+    subBorderColor: hexColor(m.subBorderColor, D.subBorderColor), subBorderWidth: clampNum(m.subBorderWidth, 0, 10, D.subBorderWidth),
+    regionFill: m.regionFill === 'none' ? 'none' : 'score', fillOpacity: clampNum(m.fillOpacity, 0, 1, D.fillOpacity), pointSize: clampNum(m.pointSize, 2, 20, D.pointSize),
+    showLabels: m.showLabels !== false, height: clampNum(m.height, 200, 2000, D.height), showUnassessed: m.showUnassessed !== false };
+}
+/* organisation unit levels used as regions and sub-areas; sub is null when there is no level between region and facility */
+function cleanLevels(l) {
+  l = l && typeof l === 'object' ? l : { region: 2, sub: 3 }; const ok = n => Number.isInteger(n) && n >= 1 && n <= 20, region = ok(l.region) ? l.region : 2;
+  return { region, sub: ok(l.sub) && l.sub > region ? l.sub : null };
+}
+function cleanTheme(t) {
+  t = t && typeof t === 'object' ? t : {}; const D = DEFAULT_THEME, b = t.bandColors && typeof t.bandColors === 'object' ? t.bandColors : {};
+  return { orgName: text(t.orgName, D.orgName), reportTitle: text(t.reportTitle, D.reportTitle), footer: text(t.footer, D.footer), accent: hexColor(t.accent, D.accent), accent2: hexColor(t.accent2, D.accent2),
+    bandColors: { LOW: hexColor(b.LOW, D.bandColors.LOW), DEV: hexColor(b.DEV, D.bandColors.DEV), GOOD: hexColor(b.GOOD, D.bandColors.GOOD) }, naColor: hexColor(t.naColor, D.naColor), font: FONTS.includes(t.font) ? t.font : D.font };
+}
+/* AI endpoint: https anywhere; http only for a host on the local machine or a private network */
+function parseUrl(u) { try { const x = new URL(u); return /^https?:$/.test(x.protocol) && !x.username && !x.password ? x : null; } catch (e) { return null; } }
+function isLocalUrl(u) {
+  const x = parseUrl(u); if (!x) return false; const h = x.hostname;
+  return h === 'localhost' || h === '[::1]' || /\.(local|localhost|internal|lan)$/.test(h) || /^127(\.\d+){3}$/.test(h) || /^10(\.\d+){3}$/.test(h) || /^192\.168(\.\d+){2}$/.test(h) || /^172\.(1[6-9]|2\d|3[01])(\.\d+){2}$/.test(h);
+}
+const aiUrlOk = u => { const x = parseUrl(u); return !!x && (x.protocol === 'https:' || isLocalUrl(u)); };
+
 const pct = v => v == null || isNaN(v) ? '–' : Math.round(v) + '%';
 const num = (v, d = 0) => v == null || isNaN(v) ? '–' : Number(v).toLocaleString('en-GB', { maximumFractionDigits: d });
 const round = x => x == null || isNaN(x) ? null : Math.round(x * 10) / 10;
@@ -27,21 +64,67 @@ async function api(path, opts = {}) {
 async function dsGet(key, ns = 'clearplus') { try { return await api(`/dataStore/${ns}/${key}`); } catch (e) { if (e.status === 404) return null; throw e; } }
 async function dsPut(key, val, ns = 'clearplus') {
   try { return await api(`/dataStore/${ns}/${key}`, { method: 'PUT', body: JSON.stringify(val) }); }
-  catch (e) { if (e.status === 404) return api(`/dataStore/${ns}/${key}`, { method: 'POST', body: JSON.stringify(val) }); throw e; }
+  catch (e) { if (e.status !== 404) throw e; }
+  /* new key: DHIS2 makes it writable by everyone by default, so restrict it straight away */
+  await api(`/dataStore/${ns}/${key}`, { method: 'POST', body: JSON.stringify(val) });
+  try { await secureKey(key, await accessGroups()); }
+  catch (e) { throw new Error(window.CLR.t('saved, but access could not be restricted ({error}). Use Settings → Access and security.', { error: e.message })); }
 }
+
+// ------------------------------------------------------------------ access control
+/* Settings are for users with the app authority CLEARPLUS_ADMIN (declared in manifest.webapp) or ALL.
+   The server enforces the same rule through sharing: dataStore keys are read-only except for the admin user group, and the AI route is private to the app's groups. */
+const ADMIN_AUTHORITY = 'CLEARPLUS_ADMIN';
+const GROUPS = { admin: 'CLEARPLUS_ADMIN', viewer: 'CLEARPLUS_VIEWER' };
+const isAdmin = () => S.authorities.includes('ALL') || S.authorities.includes(ADMIN_AUTHORITY);
+async function accessGroups() {
+  const j = await api(`/userGroups?filter=code:in:[${Object.values(GROUPS).join(',')}]&fields=id,code&paging=false`), by = Object.fromEntries((j.userGroups || []).map(g => [g.code, g.id]));
+  return { admin: by[GROUPS.admin] || null, viewer: by[GROUPS.viewer] || null };
+}
+const keyAccess = g => ({ pub: 'r-------', groups: g.admin ? { [g.admin]: 'rw------' } : {} });
+const routeAccess = g => ({ pub: '--------', groups: { ...(g.viewer ? { [g.viewer]: 'r-------' } : {}), ...(g.admin ? { [g.admin]: 'rw------' } : {}) } });
+const keyUid = async key => (await api(`/dataStore/clearplus/${encodeURIComponent(key)}/metaData`)).id;
+const getSharing = async (type, id) => (await api(`/sharing?type=${type}&id=${id}`)).object;
+const sharingOk = (o, want) => o.publicAccess === want.pub && !o.externalAccess && Object.entries(want.groups).every(([id, a]) => (o.userGroupAccesses || []).some(x => x.id === id && x.access === a));
+/* sets public access and the app's groups; access given on purpose to other users or groups is kept */
+async function setSharing(type, id, want) {
+  const o = await getSharing(type, id); if (sharingOk(o, want)) return;
+  const others = (o.userGroupAccesses || []).filter(x => !want.groups[x.id]).map(x => ({ id: x.id, access: x.access }));
+  await api(`/sharing?type=${type}&id=${id}`, { method: 'POST', body: JSON.stringify({ object: { publicAccess: want.pub, externalAccess: false, user: o.user || {},
+    userAccesses: (o.userAccesses || []).map(x => ({ id: x.id, access: x.access })), userGroupAccesses: others.concat(Object.entries(want.groups).map(([gid, access]) => ({ id: gid, access }))) } }) });
+}
+const secureKey = async (key, g) => setSharing('dataStore', await keyUid(key), keyAccess(g));
+const routeCode = () => (S.cfg && S.cfg.ai && S.cfg.ai.routeCode) || 'clearplus-ai';
+const findRoute = async fields => ((await api(`/routes?filter=code:eq:${encodeURIComponent(routeCode())}&fields=${fields}&paging=false`)).routes || [])[0] || null;
+/* every object the app owns, with the access it should have */
+async function accessTargets(g) {
+  const keys = await api('/dataStore/clearplus').catch(e => { if (e.status === 404) return []; throw e; }), out = [];
+  for (const k of keys) out.push({ name: k, type: 'dataStore', id: await keyUid(k), want: keyAccess(g) });
+  const r = await findRoute('id'); if (r) out.push({ name: routeCode(), type: 'route', id: r.id, want: routeAccess(g) });
+  return out;
+}
+async function checkAccess() {
+  const g = await accessGroups(), open = [];
+  for (const t of await accessTargets(g)) if (!sharingOk(await getSharing(t.type, t.id), t.want)) open.push(t.name);
+  return { open, missingGroups: Object.entries(GROUPS).filter(([k]) => !g[k]).map(([, c]) => c) };
+}
+async function applyAccess() { const g = await accessGroups(); for (const t of await accessTargets(g)) await setSharing(t.type, t.id, t.want); return checkAccess(); }
 
 async function boot() {
   const m = await fetch('manifest.webapp').then(r => r.json()).catch(() => null);
   S.base = (m && m.activities && m.activities.dhis && m.activities.dhis.href && m.activities.dhis.href !== '*') ? m.activities.dhis.href.replace(/\/$/, '') : '../../..';
+  const [me, info] = await Promise.all([api('/me?fields=authorities'), api('/system/info').catch(() => null)]);
+  S.version = Number((/^2\.(\d+)/.exec((info && info.version) || '') || [])[1]) || 0;
+  S.authorities = Array.isArray(me && me.authorities) ? me.authorities : [];
   S.cfgSrc = await dsGet('config');
   await window.CLR.initI18n();
-  const [ai, tpl, theme, map, notes] = await Promise.all([dsGet('ai-settings'), dsGet('templates'), dsGet('theme'), dsGet('map-settings'), dsGet('ai-notes')]);
+  const [levels, ai, tpl, theme, map, notes] = await Promise.all([dsGet('org-units'), dsGet('ai-settings'), dsGet('templates'), dsGet('theme'), dsGet('map-settings'), dsGet('ai-notes')]);
   S.aiSettings = ai || { provider: 'openai', model: '', temperature: 0.2, language: 'auto', mode: 'route' };
   /* settings saved before v1.2 had no “auto” language: follow the interface language unless re-saved */
   if (!S.aiSettings.v12 && (!S.aiSettings.language || S.aiSettings.language === 'English')) S.aiSettings.language = 'auto';
+  S.levels = cleanLevels(levels);
   S.templates = Array.isArray(tpl) ? tpl : [];
-  S.theme = { ...DEFAULT_THEME, ...(theme || {}), bandColors: { ...DEFAULT_THEME.bandColors, ...((theme || {}).bandColors || {}) } };
-  S.mapSettings = { ...DEFAULT_MAP, ...(map || {}) };
+  S.theme = cleanTheme(theme); S.mapSettings = cleanMap(map);
   S.aiNotes = notes || {};
   try { const v = JSON.parse(localStorage.getItem('clearplus:view') || 'null'); if (v) Object.assign(S.view, v); } catch (e) { }
   applyTheme();
@@ -74,7 +157,7 @@ async function localizeConfig() {
       (o.optionSets || []).forEach(os => { const key = os.code.slice(src.dePrefix.length).replace(/_MS$/, ''); const lab = cfg.optionLabels[key];
         (os.options || []).forEach(op => { const v = op.displayName && op.displayName !== op.name ? op.displayName : null; if (!v) return;
           if (lab && op.code in lab) lab[op.code] = v; if (key === 'HAZ_ALL' && cfg.hazards[op.code]) cfg.hazards[op.code].label = v; }); });
-    } catch (e) { console.warn('CLEAR+: could not load metadata translations', e); }
+    } catch (e) { console.warn('CLEAR+: could not load metadata translations:', e.message); }
   }
   S.cfg = cfg;
 }
@@ -91,31 +174,48 @@ async function loadData() {
   S.deByCode = {}; S.codeByDe = {};
   des.dataElements.forEach(d => { S.deByCode[d.code] = d.id; S.codeByDe[d.id] = d.code; });
   S.missing = [...S.cfg.items.map(i => i.code), ...S.cfg.context.map(c => c.code)].filter(c => !S.deByCode[c]);
-  const prog = await api(`/programs/${S.cfg.programId}?fields=id,organisationUnits[id,name,level,path,geometry,ancestors[id,name,level]]`);
-  S.ous = {}; S.regions = {};
+  /* start-up loads names and the hierarchy only; coordinates and boundaries follow when a map is shown (ensureGeo) */
+  const prog = await api(`/programs/${S.cfg.programId}?fields=id,organisationUnits[id,name,level,ancestors[id,name,level]]`);
+  S.ous = {}; S.regions = {}; S.geo = { region: [], sub: [] }; S.geoLoaded = {}; S.geoReady = {};
+  const at = (o, level) => (level && (o.ancestors || []).find(a => a.level === level)) || { id: '', name: '' };
   prog.organisationUnits.forEach(o => {
-    const reg = (o.ancestors || []).find(a => a.level === 2) || { id: '', name: '' };
-    const sub = (o.ancestors || []).find(a => a.level === 3) || { id: '', name: '' };
-    S.ous[o.id] = { ...o, region: reg, sub };
+    const reg = at(o, S.levels.region);
+    S.ous[o.id] = { ...o, region: reg, sub: at(o, S.levels.sub) };
     if (reg.id) S.regions[reg.id] = reg.name;
   });
-  S.geo = {};
-  for (const L of [2, 3]) {
-    try {
-      const j = await api(`/organisationUnits?filter=level:eq:${L}&fields=id,name,parent[id],geometry&paging=false`);
-      S.geo[L] = (j.organisationUnits || []).filter(u => u.geometry && /Polygon/.test(u.geometry.type));
-    } catch (e) { S.geo[L] = []; }
+  if (S.view.region && !S.regions[S.view.region]) { S.view.region = ''; S.view.scope = 'national'; }
+  /* list of assessments without their answers, newest first; then the answers of the latest assessment of each facility.
+     Answers of older assessments are loaded only when one is opened (ensureValues). */
+  S.events = []; S.truncated = false;
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const list = listOf(await api(`/tracker/events?program=${S.cfg.programId}&fields=event,orgUnit,occurredAt,status&order=occurredAt:desc&pageSize=${PAGE}&page=${page}`));
+    S.events.push(...list); if (list.length < PAGE) break; if (page === MAX_PAGES) S.truncated = true;
   }
-  S.events = [];
-  for (let page = 1; page < 50; page++) {
-    const j = await api(`/tracker/events?program=${S.cfg.programId}&fields=event,orgUnit,occurredAt,status,updatedAt,dataValues[dataElement,value]&pageSize=200&page=${page}`);
-    const list = j.events || j.instances || [];
-    S.events.push(...list); if (list.length < 200) break;
-  }
-  S.results = {}; S.events.forEach(ev => { S.results[ev.event] = compute(ev); });
   const byOu = {};
   S.events.forEach(ev => { if (!byOu[ev.orgUnit] || ev.occurredAt > byOu[ev.orgUnit].occurredAt) byOu[ev.orgUnit] = ev; });
-  S.latest = Object.values(byOu);
+  S.latest = Object.values(byOu); S.results = {};
+  await ensureValues(S.latest);
+  S.latest = S.latest.filter(ev => S.results[ev.event]);
+}
+const PAGE = 1000, MAX_PAGES = 10, BATCH = 50;
+const listOf = j => j.events || j.instances || [];
+/* loads the answers of the given assessments, in batches, and scores them */
+async function ensureValues(evs) {
+  const todo = evs.filter(e => !e.dataValues), batches = []; for (let i = 0; i < todo.length; i += BATCH) batches.push(todo.slice(i, i + BATCH));
+  const work = async () => { for (let b; (b = batches.shift());) {
+    const got = Object.fromEntries(listOf(await api(`/tracker/events?program=${S.cfg.programId}&events=${b.map(e => e.event).join(',')}&fields=event,dataValues[dataElement,value]&pageSize=${BATCH}`)).map(e => [e.event, e]));
+    b.forEach(e => { if (got[e.event]) e.dataValues = got[e.event].dataValues || []; }); } };
+  await Promise.all([work(), work(), work(), work()]);
+  evs.forEach(e => { if (e.dataValues) S.results[e.event] = compute(e); });
+}
+function recompute() { S.results = {}; S.events.forEach(e => { if (e.dataValues) S.results[e.event] = compute(e); }); }
+/* facility coordinates and boundaries, loaded once per session; sub-area boundaries only when a map needs them */
+function ensureGeo(withSub) {
+  const ready = S.geoReady, once = (k, f) => S.geoLoaded[k] || (S.geoLoaded[k] = f().catch(e => console.warn('CLEAR+: map data not loaded:', e.message)).then(() => { ready[k] = true; }));
+  const polygons = async (k, level) => { S.geo[k] = ((await api(`/organisationUnits?filter=level:eq:${level}&fields=id,name,path,geometry&paging=false`)).organisationUnits || []).filter(u => u.geometry && /Polygon/.test(u.geometry.type)); };
+  return Promise.all([
+    once('points', async () => { (await api(`/programs/${S.cfg.programId}?fields=organisationUnits[id,geometry]`)).organisationUnits.forEach(o => { if (S.ous[o.id]) S.ous[o.id].geometry = o.geometry; }); }),
+    once('region', () => polygons('region', S.levels.region)), withSub && S.levels.sub ? once('sub', () => polygons('sub', S.levels.sub)) : null]);
 }
 
 // ------------------------------------------------------------------ scoring engine
@@ -223,6 +323,7 @@ async function callAI(system, user) {
   let res;
   if (st.mode === 'browser') {
     if (st.provider !== 'local') throw new Error('Direct browser mode is only allowed for a local LLM.');
+    if (!isLocalUrl(st.url || p.url)) throw new Error(window.CLR.t('Direct browser mode only accepts an address on this computer or a private network.'));
     const r = await fetch(st.url || p.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     res = await r.json(); if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { body: res });
   } else {
@@ -233,18 +334,23 @@ async function callAI(system, user) {
   return res.choices?.[0]?.message?.content || JSON.stringify(res);
 }
 async function saveRoute(n, key, prev) {
-  const p = PROVIDERS[n.provider]; const code = (S.cfg && S.cfg.ai && S.cfg.ai.routeCode) || 'clearplus-ai';
+  const p = PROVIDERS[n.provider], code = routeCode(), want = routeAccess(await accessGroups());
   const route = { code, name: 'CLEAR+ AI (' + p.label + ')', url: n.url || p.url, disabled: false, headers: { ...(p.headers || {}) }, responseTimeoutSeconds: 60 }; /* AI answers take longer than the 5 s DHIS2 default */
   const ah = p.auth(key); if (key && Object.keys(ah).length) route.auth = { type: 'api-headers', headers: ah };
-  const existing = await api(`/routes?filter=code:eq:${code}&fields=id,url,auth&paging=false`).then(j => (j.routes || [])[0]).catch(() => null);
+  const existing = await findRoute('id,url,auth,sharing');
+  /* private from the moment it is created: no public access, only the app's user groups */
+  const old = (existing && existing.sharing) || {};
+  route.sharing = { ...(old.owner ? { owner: old.owner } : {}), public: want.pub, external: false, users: old.users || {}, userGroups: { ...(old.userGroups || {}), ...Object.fromEntries(Object.entries(want.groups).map(([id, access]) => [id, { id, access }])) } };
   if (existing) {
-    if (!key && existing.auth) { if (route.url !== existing.url || prev.provider !== n.provider) throw new Error('Changing provider or URL requires re-entering the API key.'); return existing.id; }
-    await api(`/routes/${existing.id}`, { method: 'PUT', body: JSON.stringify(route) }); return existing.id;
+    if (!key && existing.auth) { if (route.url !== existing.url || prev.provider !== n.provider) throw new Error('Changing provider or URL requires re-entering the API key.'); await setSharing('route', existing.id, want); return existing.id; }
+    await api(`/routes/${existing.id}`, { method: 'PUT', body: JSON.stringify(route) }); await setSharing('route', existing.id, want); return existing.id;
   }
   const res = await api('/routes', { method: 'POST', body: JSON.stringify(route) });
-  return (res.response && res.response.uid) || (await api(`/routes?filter=code:eq:${code}&fields=id`).then(j => j.routes[0].id));
+  const id = (res.response && res.response.uid) || (await findRoute('id')).id; await setSharing('route', id, want); return id;
 }
 
-window.CLR = { S, DEFAULT_THEME, DEFAULT_MAP, esc, pct, num, round, avg, multi, api, dsGet, dsPut, boot, loadData, saveView, applyTheme,
-  bandOf, riskBand, scoreOf, compute, localizeConfig, PROVIDERS, SYSTEM_PROMPT, callAI, saveRoute };
+Object.assign(window.CLR = window.CLR || {}, { S, DEFAULT_THEME, DEFAULT_MAP, esc, pct, num, round, avg, multi, api, dsGet, dsPut, boot, loadData, saveView, applyTheme,
+  bandOf, riskBand, scoreOf, compute, localizeConfig, PROVIDERS, SYSTEM_PROMPT, callAI, saveRoute,
+  FONTS, cleanMap, cleanTheme, tileUrl, aiUrlOk, isLocalUrl, isAdmin, checkAccess, applyAccess,
+  cleanLevels, ensureValues, ensureGeo, recompute });
 })();

@@ -1,6 +1,6 @@
 # CLEAR+ on DHIS2 — implementation guide (pilot, Djibouti demo)
 
-Server: https://play.hispmena.org/djibouti (DHIS2 2.43.1) · Questionnaire version 1.0.0-pilot · App version 1.2.0 (English, French, Arabic)
+Server: https://play.hispmena.org/djibouti (DHIS2 2.43.1) · Questionnaire version 1.0.0-pilot · App version 1.2.1 (English, French, Arabic)
 
 ## What is installed
 
@@ -13,6 +13,32 @@ Server: https://play.hispmena.org/djibouti (DHIS2 2.43.1) · Questionnaire versi
 | dataStore | `clearplus/config` (questionnaire, tags, scoring, red flags, recommendation templates) · `clearplus/templates` (custom report templates) · `clearplus/theme` and `clearplus/map-settings` (look and map) · `clearplus/ai-settings` (provider, model, language; no keys) · `clearplus/ai-notes` (saved AI text per scope) |
 | App | CLEAR+ Readiness (`/apps/clearplus`): Reports (template × level × region/facility), Settings (map and look, AI provider, configuration) |
 | Test data | 8 events on 2026-12-08 at Abaytou, Acina, Adaillou, Ali Addeh, Allailou, CMH Arta, As Eyla and Al Rahma, comment “TEST DATA … delete before pilot”. These are dummy data for demonstration only; they describe no real facility. |
+
+## Access and user groups (v1.2.1)
+
+| User group (code) | Who | Programme metadata | Assessments | App settings (dataStore) | AI route |
+|---|---|---|---|---|---|
+| CLEAR+ Administrators (`CLEARPLUS_ADMIN`) | National programme or DHIS2 administrators | Edit | Read and write | Read and write | Use and edit |
+| CLEAR+ Data entry (`CLEARPLUS_DATA_ENTRY`) | Facility assessment teams | Read | Read and write | Read | None |
+| CLEAR+ Viewers (`CLEARPLUS_VIEWER`) | Regional and national report users | Read | Read | Read | Use |
+| Everyone else | | Read | None | None without access to the app | None |
+
+- **Contact details:** assessments include respondents' names and contact details (`FAC_CONTACTS`). Anyone in one of the three groups can read them, within their organisation units, so keep membership limited.
+- **User roles:** everyone who reads reports needs access to the CLEAR+ Readiness app in their role. Data entry users who also read reports need it too.
+- **Administrators need two things:** membership of `CLEARPLUS_ADMIN`, which lets them save, and the app authority `CLEARPLUS_ADMIN` in their role, which shows Settings. Users with `ALL` see Settings too. Setting up the AI provider also needs the DHIS2 authority to add routes.
+- **Other users:** they can read and export reports and generate AI drafts if they can use the route, but cannot save templates, recommendations or settings.
+- **How it is enforced:** the app reserves the `clearplus` dataStore namespace. Each key is public read-only and writable by `CLEARPLUS_ADMIN`. The AI route has no public access. Settings → **Access and security** checks this and can correct it.
+- **Stored look settings** (map and theme) are validated when loaded and before saving, and escaped when shown.
+- **Organisation unit levels** (Settings): choose which hierarchy levels are used as regions and sub-areas. The default is levels 2 and 3. Choose *None* if there is no level between regions and facilities.
+- **Loading:** at start-up the app loads the list of assessments (the 10,000 most recent at most, with a notice if there are more) and the answers of each facility's latest one. Older answers and map data load when needed.
+- **DHIS2 2.41:** the app shows the standard DHIS2 header bar. From 2.42 the global shell provides it.
+
+### Upgrading a server from 1.2.0
+
+1. Import `metadata/clearplus_user_groups.json` **once**, with the strategy *Create*. Importing it again with an update strategy would empty the groups. Then add users to the groups.
+2. Import `metadata/clearplus_metadata.json` (dry run first, then *Create and update*). This replaces the old public access to assessments. The file holds no organisation units, so the import can clear the facilities assigned to the programme: note them first and assign them again afterwards if needed. It also replaces translations edited on the server, unless you regenerate the file with them first.
+3. Install `release/clearplus-app-1.2.1.zip`, and add the authority `CLEARPLUS_ADMIN` to the administrators' user role.
+4. Open Settings → **Access and security** and press **Apply access settings**. This corrects the saved settings and the AI route left by version 1.2.0. Then use **Test connection** to confirm that the AI provider still works.
 
 ## Reports and export (v1.1)
 
@@ -44,13 +70,13 @@ Translations exist at three levels. DHIS2 users can edit all of them without cha
 | Item wording in reports (what good looks like, red flags, actions, hazard names, option labels) | The same DHIS2 metadata translations. The app reads them with `translate=true&locale=xx` | Same as above. One edit updates the form and the reports |
 | App interface and report text (headings, labels, sentences, template names, modules, components, bands, recommendation templates) | Built-in dictionary (`i18n-data.js`), plus overrides in dataStore `clearplus/i18n-ar` and `clearplus/i18n-fr` | CLEAR+ app → Settings → Edit interface translations (search, edit, save for all users, import/export JSON) |
 
-- **Choosing the language.** The app follows the user's DHIS2 interface language by default. The selector in the top bar overrides it for that browser. Arabic switches the whole app and the exports to right-to-left.
+- **Choosing the language.** The app follows the user's DHIS2 interface language by default. The selector in the navigation row overrides it for that browser. Arabic switches the whole app and the exports to right-to-left.
 - **Capture form language.** Data collectors see the Arabic or French form when their DHIS2 database language (`keyDbLocale`) is set to Arabic or French, in their profile settings.
 - **Exports.** Word files in Arabic use right-to-left paragraphs and tables. In Arabic PDFs, the footer shows only the date and page number, because the PDF library cannot write Arabic text.
-- **AI answers.** New recommendations are always written in the language the user is working in. Saved recommendations are kept separately for each language (dataStore `clearplus/ai-notes`: `national`, `national@ar`, `national@fr`, and so on). If a report is opened, or exported, in a language that has no saved version yet, the app translates the saved version with the configured AI provider, saves the translation, and labels it "machine-translated" in the report. When someone saves a new version in one language, the versions in the other languages are deleted, and they are translated again from the new text when next needed.
+- **AI answers.** New recommendations are always written in the language the user is working in. Saved recommendations are kept separately for each language (dataStore `clearplus/ai-notes`: `national`, `national@ar`, `national@fr`, and so on). If a report is opened, or exported, in a language that has no saved version yet, the app translates the saved version for that session with the configured AI provider and labels it "machine-translated, not reviewed". An administrator can compare it with the original, correct it and press **Approve and save translation**; only then is it stored. Translations stored by version 1.2.0 also show as not reviewed until approved. When someone saves a new version in one language, the versions in the other languages are deleted, and they are translated again from the new text when next needed.
 - **AI route time limit.** DHIS2 routes stop a call after 5 seconds by default, which is too short for AI answers. The app now creates the route with a 60-second limit (`responseTimeoutSeconds`). Do not edit the route with PATCH or PUT outside the app: doing so erases the stored API key.
 - **Keeping DHIS2 edits when regenerating metadata.** Before re-running `build.py` after a questionnaire change, open Settings → *Download questionnaire translations* and save the file as `i18n/dhis2_overrides.json`. `build.py` merges it over the built-in translations (`i18n/meta_common.py`, `i18n/items_*.py`), so translations edited on the server are not overwritten. New or changed questions need a French and Arabic line in `i18n/items_*.py`. `build.py` reports any missing ones.
-- **Rebuilding the interface dictionary.** `python i18n/extract.py && python i18n/make_ui.py` regenerates `app2/i18n-data.js` from `i18n/ui_tr.py` and lists untranslated strings.
+- **Rebuilding the interface dictionary.** `python i18n/extract.py && python i18n/make_ui.py` regenerates `app/i18n-data.js` from `i18n/ui_tr.py` and lists untranslated strings.
 
 ## How a questionnaire change works (no app rebuild)
 
@@ -66,7 +92,7 @@ You can also override the recommendation text for a single item, with no code ch
 
 - **Settings → AI provider**: choose OpenAI, Anthropic Claude, DeepSeek, a local LLM (OpenAI-compatible: Ollama, LM Studio, vLLM) or any other OpenAI-compatible endpoint. Then enter the model name and the key, and save.
 - The key is stored in a DHIS2 **route** (`clearplus-ai`). The server never returns it to browsers, and every call goes through `/api/routes/{id}/run`. This was tested on the demo server: the route forwarded a call to Anthropic and the stored key stayed hidden.
-- For a local LLM, the DHIS2 server must be able to reach the model's URL. A `http://` or private address may need `route.remote_servers_allowed` in `dhis.conf`. The alternative is **Direct from browser** mode, which is allowed only for local models.
+- For a local LLM, the DHIS2 server must be able to reach the model's URL. A `http://` or private address may need `route.remote_servers_allowed` in `dhis.conf`. The alternative is **Direct from browser** mode, which is allowed only for local models at an address on the same computer or a private network.
 - What is sent to the AI is the computed summary only (scores, flags, hazards, top gaps, indicators), with no respondent names. Use “Show data sent” to inspect it. The output language is the interface language.
 
 ## Scoring rules (from the config)

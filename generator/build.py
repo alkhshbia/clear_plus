@@ -38,8 +38,16 @@ def uid(key):
         out.append(ALNUM[h % 62]); h //= 62
     return "".join(out)
 
-SHARE_META = {"public": "rw------", "external": False}
-SHARE_DATA = {"public": "rwrw----", "external": False}
+# ---------------------------------------------------------------- sharing
+# Public access is read-only metadata and no data. Assessments (which hold respondents' names and contact details) are
+# reached only through the user groups. The groups are written to a separate file, because re-importing a group would empty it.
+USER_GROUPS = OrderedDict((code, {"id": uid("ug:" + code), "code": code, "name": name, "sharing": {"public": "r-------", "external": False}}) for code, name in [
+    ("CLEARPLUS_ADMIN", "CLEAR+ Administrators"), ("CLEARPLUS_DATA_ENTRY", "CLEAR+ Data entry"), ("CLEARPLUS_VIEWER", "CLEAR+ Viewers")])
+def share(**access):
+    return {"public": "r-------", "external": False,
+            "userGroups": {USER_GROUPS[g]["id"]: {"id": USER_GROUPS[g]["id"], "access": a} for g, a in access.items()}}
+SHARE_META = share(CLEARPLUS_ADMIN="rw------")
+SHARE_DATA = share(CLEARPLUS_ADMIN="rwrw----", CLEARPLUS_DATA_ENTRY="r-rw----", CLEARPLUS_VIEWER="r-r-----")
 
 # ---------------------------------------------------------------- option sets
 option_sets, options = OrderedDict(), []
@@ -206,6 +214,7 @@ if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "out"
     import os; os.makedirs(out, exist_ok=True)
     json.dump(metadata, open(f"{out}/clearplus_metadata.json", "w"), indent=1, ensure_ascii=False)
+    json.dump({"userGroups": list(USER_GROUPS.values())}, open(f"{out}/clearplus_user_groups.json", "w"), indent=1, ensure_ascii=False)
     json.dump(config, open(f"{out}/clearplus_config.json", "w"), indent=1, ensure_ascii=False)
     n = {k: len(v) for k, v in metadata.items()}
     print(json.dumps(n), "rated:", len(M.ITEMS), "context:", len(M.CONTEXT))

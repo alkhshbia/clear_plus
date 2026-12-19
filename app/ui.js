@@ -17,14 +17,16 @@ const typeLabel = () => S.view.type === 'HOSP' ? L('Hospitals') : S.view.type ==
 function currentScope() {
   const t = curTemplate();
   if (t.scope === 'fac') {
-    const evs = facilityEvents(); let e = S.view.facilityEvent && S.results[S.view.facilityEvent] ? S.view.facilityEvent : (evs[0] && evs[0].event);
+    const evs = facilityEvents(); let e = S.view.facilityEvent && S.events.some(x => x.event === S.view.facilityEvent) ? S.view.facilityEvent : (evs[0] && evs[0].event);
     return { kind: 'facility', event: e };
   }
   if (S.view.scope === 'region' && S.view.region) return { kind: 'region', id: S.view.region };
   return { kind: 'national' };
 }
+/* facility type of an assessment; for an older one that is not loaded yet, the type of the facility's latest assessment */
+const kindOf = e => (S.results[e.event] || S.results[(S.latest.find(x => x.orgUnit === e.orgUnit) || {}).event] || {}).kind;
 function facilityEvents() {
-  return S.events.filter(e => { const o = S.ous[e.orgUnit] || {}; return (!S.view.region || o.region?.id === S.view.region) && (!S.view.type || S.results[e.event].kind === S.view.type); })
+  return S.events.filter(e => { const o = S.ous[e.orgUnit] || {}; return (!S.view.region || o.region?.id === S.view.region) && (!S.view.type || kindOf(e) === S.view.type); })
     .sort((a, b) => ouName(a.orgUnit).localeCompare(ouName(b.orgUnit)) || (b.occurredAt || '').localeCompare(a.occurredAt || ''));
 }
 function scopeName(sc) {
@@ -50,7 +52,7 @@ function renderScope(sc, t, opts = {}) {
   blocks.forEach(b => {
     const d = C.blocks[b.t]; if (!d || !d.scopes.includes(kind)) return;
     if (opts.part && b.t === 'header') return;
-    let inner; try { inner = d.render(ctx, b); } catch (e) { console.error(e); inner = `<div class="card warn">${esc(L('Block “{block}” failed: {error}', { block: L(d.label), error: e.message }))}</div>`; }
+    let inner; try { inner = d.render(ctx, b); } catch (e) { console.error('CLEAR+ block failed:', b.t, e.message); inner = `<div class="card warn">${esc(L('Block “{block}” failed: {error}', { block: L(d.label), error: e.message }))}</div>`; }
     const sec = `<section class="blk${b.pb ? ' pb-print' : ''}" data-word="${d.word}">${inner}</section>`;
     if (b.w === 'half') { if (b.pb && half.length) flush(); half.push(sec); if (half.length === 2) flush(); } else { flush(); html += sec; }
   });
@@ -58,29 +60,30 @@ function renderScope(sc, t, opts = {}) {
   return `<div class="report">${html}${opts.part ? '' : `<div class="foot">${esc(L(S.theme.footer))} · ${esc(L('CLEAR+ config v{version} · generated {date}', { version: S.cfg.version, date: new Date().toISOString().slice(0, 10) }))}</div>`}</div>`;
 }
 /* AI notes are kept per language: English uses the scope key (as before v1.2), other languages "<key>@<lang>".
-   When a note exists only in another language, it is translated by the configured AI provider and saved, so reports and exports
-   always show recommendations in the selected language. */
+   When a note exists only in another language, the configured AI provider translates it for this session. The translation is labelled
+   as not reviewed and is stored only after an administrator has checked it and pressed “Approve and save translation”. */
 const LKEYS = () => Object.keys(C.LANGS);
 const noteKey = (key, l) => { l = l || C.lang(); return l === 'en' ? key : key + '@' + l; };
-function sourceNote(key) { for (const l of ['en', ...LKEYS().filter(x => x !== 'en')]) { if (l === C.lang()) continue; const n = S.aiNotes[noteKey(key, l)]; if (n && n.text) return { ...n, lang: l }; } return null; }
+function sourceNote(key) { /* prefer text written in that language over a translation */
+  const l = ['en', ...LKEYS().filter(x => x !== 'en')].filter(x => x !== C.lang()).map(x => ({ ...(S.aiNotes[noteKey(key, x)] || {}), lang: x })).filter(n => n.text);
+  return l.find(n => !n.translatedFrom) || l[0] || null; }
 const pending = {}, failed = {};
 function aiNoteFor(key) {
   const nk = noteKey(key), d = S.aiDraft[nk]; if (d && d.text && d.text.trim()) return { ...d, draft: true };
-  if (S.aiNotes[nk]) return S.aiNotes[nk];
+  if (S.aiNotes[nk]) return S.aiNotes[nk]; if (S.aiTr[nk]) return S.aiTr[nk];
   const src = sourceNote(key); if (src) return { pending: true, failed: failed[nk], from: src.lang, text: src.text };
   return null;
 }
 async function ensureNote(key) {
-  const nk = noteKey(key); if (S.aiNotes[nk] || failed[nk]) return; const src = sourceNote(key); if (!src) return;
+  const nk = noteKey(key); if (S.aiNotes[nk] || S.aiTr[nk] || failed[nk]) return; const src = sourceNote(key); if (!src) return;
   if (pending[nk]) return pending[nk];
   pending[nk] = (async () => {
     try {
       const lang = C.LANGS[C.lang()].ai, sys = `You are a professional translator of WHO public health documents. Translate the user's Markdown text from ${C.LANGS[src.lang].ai} into ${lang}.
 Translate everything, including headings and table contents. Keep the Markdown structure, numbers, percentages and item IDs in square brackets (e.g. [ERM_01]) exactly as they are. Output only the translated Markdown, with no comments and no code block.`;
       const text = cleanAI(await C.callAI(sys, src.text));
-      S.aiNotes[nk] = { text, provider: src.provider, model: src.model, at: src.at, translatedFrom: src.lang, translatedBy: S.aiSettings.model };
-      await C.dsPut('ai-notes', S.aiNotes);
-    } catch (e) { failed[nk] = e.message || String(e); console.warn('CLEAR+ translation failed', e); }
+      S.aiTr[nk] = { text, provider: src.provider, model: src.model, at: src.at, translatedFrom: src.lang, translatedBy: S.aiSettings.model };
+    } catch (e) { failed[nk] = e.message || String(e); console.warn('CLEAR+ translation failed:', e.message); }
     finally { delete pending[nk]; }
   })();
   return pending[nk];
@@ -129,9 +132,19 @@ function openFullDialog() {
 }
 
 // ------------------------------------------------------------------ report view
+/* loads map data the first time a map is on screen, then redraws */
+function loadMap(el, redraw) {
+  if (!el || !el.querySelector('.cmap')) return; const sub = !!S.levels.sub && (currentScope().kind !== 'national' || S.mapSettings.borderLevels.includes(3));
+  if (S.geoReady.points && S.geoReady.region && (!sub || S.geoReady.sub)) return;
+  C.ensureGeo(sub).then(() => { if (el.isConnected) redraw(); });
+}
 function renderReports() {
-  if (!S.cfg) return renderSettings();
+  if (!S.cfg) return show('settings');
   const t = curTemplate(), sc = currentScope();
+  if (sc.kind === 'facility' && sc.event && !S.results[sc.event]) { /* older assessment: load its answers first */
+    $app().innerHTML = `<div class="loading">${esc(L('Loading assessment…'))}</div>`;
+    C.ensureValues(S.events.filter(e => e.event === sc.event)).then(() => { if (!S.results[sc.event]) throw new Error(L('No assessment selected.')); }).catch(e => { S.view.facilityEvent = ''; console.warn('CLEAR+: assessment not loaded:', e.message); })
+      .then(() => { const v = $('#tabs button.active'); if (!v || v.dataset.view === 'reports') renderReports(); }); return; }
   const groups = {}; allTemplates().forEach(x => { const g = audLabel(x); (groups[g] = groups[g] || []).push(x); });
   const regs = Object.entries(S.regions).sort((a, b) => a[1].localeCompare(b[1]));
   const evs = facilityEvents();
@@ -146,11 +159,11 @@ function renderReports() {
       <button data-export="pdf-view">${esc(L('PDF · this report'))}</button><button data-export="pdf-booklet">${esc(L(t.scope === 'fac' ? 'PDF · booklet (all facilities)' : 'PDF · booklet (national + each region)'))}</button>
       <button data-export="docx-view">${esc(L('Word · this report'))}</button><button data-export="docx-booklet">${esc(L('Word · booklet'))}</button>
       <button id="b-full" class="menu-strong">${esc(L('Full report · national + regions…'))}</button></div></details>
-    <button class="btn secondary" id="b-tpl">${esc(L('Templates'))}</button></span></div>
-    <div class="tpl-desc no-print muted small">${esc(t.description || '')} <b>${esc(audLabel(t))}</b> · ${esc(L('{n} assessments · {f} facilities', { n: S.events.length, f: Object.keys(S.ous).length }))}</div>
+    ${C.isAdmin() ? `<button class="btn secondary" id="b-tpl">${esc(L('Templates'))}</button>` : ''}</span></div>
+    <div class="tpl-desc no-print muted small">${esc(t.description || '')} <b>${esc(audLabel(t))}</b> · ${esc(L('{n} assessments · {f} facilities', { n: S.events.length, f: Object.keys(S.ous).length }))}${S.truncated ? ' · ' + esc(L('Only the {n} most recent assessments are loaded.', { n: S.events.length })) : ''}</div>
     <main id="report">${S.events.length ? renderScope(sc, t) : `<div class="empty">${esc(L('No CLEAR+ assessments yet. Enter them in the Capture app.'))}</div>`}</main>
     ${S.events.length ? aiPanel(sc, t) : ''}`;
-  C.map.drawAll($('#report'));
+  C.map.drawAll($('#report')); loadMap($('#report'), renderNoteBlocks);
   $('#f-tpl').onchange = e => { S.view.template = e.target.value; const nt = curTemplate(); if (nt.defaultScope === 'region') { S.view.scope = 'region'; if (!S.view.region) S.view.region = Object.keys(S.regions)[0] || ''; } C.saveView(); renderReports(); };
   const fs = $('#f-scope'); if (fs) fs.onchange = e => { S.view.scope = e.target.value; if (S.view.scope === 'region' && !S.view.region) S.view.region = regs[0] ? regs[0][0] : ''; C.saveView(); renderReports(); };
   $('#f-region').onchange = e => { S.view.region = e.target.value; if (t.scope !== 'fac') S.view.scope = e.target.value ? 'region' : 'national'; C.saveView(); renderReports(); };
@@ -158,7 +171,7 @@ function renderReports() {
   $('#f-type').onchange = e => { S.view.type = e.target.value; C.saveView(); renderReports(); };
   $('#b-print').onclick = () => window.print();
   $('#b-full').onclick = () => { $('#m-export').open = false; openFullDialog(); };
-  $('#b-tpl').onclick = () => openEditor();
+  if ($('#b-tpl')) $('#b-tpl').onclick = () => openEditor();
   document.querySelectorAll('[data-goto]').forEach(a => a.onclick = ev => { ev.preventDefault(); const fac = allTemplates().find(x => x.scope === 'fac'); S.view.template = fac.id; S.view.facilityEvent = a.dataset.goto; C.saveView(); renderReports(); window.scrollTo(0, 0); });
   bindAi(sc, t);
   const k = context(sc, t).key, n = aiNoteFor(k);
@@ -190,24 +203,28 @@ function aiSummary(sc) {
 }
 function renderNoteBlocks() { const r = document.getElementById('report'); if (!r) return; const sc = currentScope(), t = curTemplate(); const y = window.scrollY; r.innerHTML = renderScope(sc, t); C.map.drawAll(r); window.scrollTo(0, y); }
 function cleanAI(t) { return String(t || '').replace(/^```(?:markdown|md)?\s*\n([\s\S]*?)\n```\s*$/i, '$1').replace(/<think>[\s\S]*?<\/think>/gi, '').trim(); }
+const baseKeyOf = (sc, t) => context(sc, t).key;
 function aiPanel(sc, t) {
-  const p = C.PROVIDERS[S.aiSettings.provider] || C.PROVIDERS.openai, n0 = aiNoteFor(context(sc, t).key), n = n0 && !n0.pending ? n0 : null;
+  const p = C.PROVIDERS[S.aiSettings.provider] || C.PROVIDERS.openai, n0 = aiNoteFor(context(sc, t).key), n = n0 && !n0.pending ? n0 : null, tr = !!(n && n.translatedFrom && !n.reviewedAt);
   return `<section class="card no-print ai-panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(L('AI-assisted recommendations'))} · ${esc(scopeName(sc))}</h3>
     <span class="small muted">${esc(p.label)} · ${esc(S.aiSettings.model || L('model not set'))} · ${esc(L(aiLang()))} · ${esc(L('audience: {a}', { a: audLabel(t) }))}</span></div>
     <div class="row" style="margin:8px 0"><input id="ai-extra" style="flex:1" placeholder="${esc(L('Optional instruction, e.g. focus on heat and water for the 2027 budget'))}">
-    <button class="btn" id="ai-run">${esc(L('Generate'))}</button><button class="btn secondary" id="ai-save" ${n ? '' : 'disabled'}>${esc(L('Save to report'))}</button><button class="btn secondary" id="ai-data">${esc(L('Show data sent'))}</button></div>
-    <div class="small muted">${esc(L('Only the computed summary leaves DHIS2 (no respondent names). Saved text appears in the “AI-assisted recommendations” block of any report for this scope and is exported with it.'))}</div>
+    <button class="btn" id="ai-run">${esc(L('Generate'))}</button><button class="btn secondary" id="ai-save" ${n ? '' : 'disabled'}${C.isAdmin() ? '' : ' hidden'}>${esc(L(tr ? 'Approve and save translation' : 'Save to report'))}</button><button class="btn secondary" id="ai-data">${esc(L('Show data sent'))}</button></div>
+    <div class="small muted">${esc(L('Only the computed summary leaves DHIS2 (no respondent names). Saved text appears in the “AI-assisted recommendations” block of any report for this scope and is exported with it.'))}${C.isAdmin() ? '' : ' ' + esc(L('Only CLEAR+ administrators can save recommendations for all users.'))}</div>
+    ${tr ? `<div class="notice" id="ai-tr" style="margin-top:8px">${esc(L('Machine translation, not reviewed. Compare it with the original and correct it before approving. Until it is approved, it is not stored for other users.'))}<details><summary>${esc(L('Show the original'))}</summary><div class="md">${C.md((S.aiNotes[noteKey(baseKeyOf(sc, t), n.translatedFrom)] || {}).text || '')}</div></details></div>` : ''}
     <div class="ai-tabs"><button class="on" data-aitab="preview">${esc(L('Preview'))}</button><button data-aitab="edit">${esc(L('Edit Markdown'))}</button></div>
     <div class="md ai-preview" id="ai-prev">${n ? C.md(n.text) : `<p class="muted">${esc(L('Generated recommendations appear here, formatted.'))}</p>`}</div>
     <textarea class="ai-out" id="ai-out" rows="14" hidden placeholder="${esc(L('Markdown text. Edit before saving.'))}">${esc(n ? n.text : '')}</textarea></section>`;
 }
 function bindAi(sc, t) {
   if (!$('#ai-run')) return;
-  const out = $('#ai-out'), save = $('#ai-save'), prev = $('#ai-prev'), key = noteKey(context(sc, t).key), baseKey = context(sc, t).key;
+  const out = $('#ai-out'), save = $('#ai-save'), prev = $('#ai-prev'), baseKey = baseKeyOf(sc, t), key = noteKey(baseKey), cur = aiNoteFor(baseKey);
+  let tr = cur && !cur.pending && cur.translatedFrom ? { translatedFrom: cur.translatedFrom, translatedBy: cur.translatedBy, provider: cur.provider, model: cur.model } : null; /* set while the text is a translation */
   const refresh = () => { prev.innerHTML = out.value.trim() ? C.md(out.value) : `<p class="muted">${esc(L('Nothing yet.'))}</p>`; };
   const tab = which => { document.querySelectorAll('[data-aitab]').forEach(b => b.classList.toggle('on', b.dataset.aitab === which)); out.hidden = which !== 'edit'; prev.hidden = which === 'edit'; if (which !== 'edit') refresh(); };
   document.querySelectorAll('[data-aitab]').forEach(b => b.onclick = () => tab(b.dataset.aitab));
-  const draft = () => { S.aiDraft[key] = { text: out.value, provider: (C.PROVIDERS[S.aiSettings.provider] || {}).label, model: S.aiSettings.model, at: new Date().toISOString() }; };
+  const note = () => ({ text: out.value.trim(), provider: (C.PROVIDERS[S.aiSettings.provider] || {}).label, model: S.aiSettings.model, at: new Date().toISOString(), ...(tr || {}) });
+  const draft = () => { S.aiDraft[key] = { ...note(), text: out.value }; };
   out.oninput = () => { save.disabled = !out.value.trim(); draft(); };
   $('#ai-data').onclick = () => { out.value = ''; tab('preview'); prev.innerHTML = `<pre class="md-pre">${esc(JSON.stringify(aiSummary(sc), null, 1))}</pre>`; save.disabled = true; };
   $('#ai-run').onclick = async () => {
@@ -217,16 +234,17 @@ function bindAi(sc, t) {
       const extra = $('#ai-extra').value;
       out.value = await C.callAI(sys + `\nWrite the ENTIRE answer in ${aiLang()}, including all headings and table text, even though the data below is partly in English. Keep item IDs in square brackets (e.g. [ERM_01]) unchanged.`,
         `Language of the answer: ${aiLang()}.${extra ? ' Additional instruction: ' + extra : ''}\n\nCLEAR+ results (JSON):\n${JSON.stringify(aiSummary(sc))}`);
-      out.value = cleanAI(out.value); refresh(); draft(); save.disabled = false; renderNoteBlocks();
+      out.value = cleanAI(out.value); tr = null; if ($('#ai-tr')) $('#ai-tr').remove(); save.textContent = L('Save to report'); refresh(); draft(); save.disabled = false; renderNoteBlocks();
     } catch (e) { out.value = ''; prev.innerHTML = `<div class="notice">${esc(L('AI request failed: {error}', { error: e.message }))}${e.body ? '<br><code>' + esc(JSON.stringify(e.body).slice(0, 600)) + '</code>' : ''}</div>`; save.disabled = true; }
     btn.disabled = false;
   };
   save.onclick = async () => {
-    try { S.aiNotes[key] = { text: out.value.trim(), provider: (C.PROVIDERS[S.aiSettings.provider] || {}).label, model: S.aiSettings.model, at: new Date().toISOString() };
-      /* versions in other languages are now out of date: drop them so they are re-translated from this text when needed */
-      LKEYS().forEach(l => { const k = noteKey(baseKey, l); if (k !== key) { delete S.aiNotes[k]; delete failed[k]; } });
-      delete S.aiDraft[key]; await C.dsPut('ai-notes', S.aiNotes); renderReports(); }
-    catch (e) { out.value += '\n\n' + L('Save failed: {error}', { error: e.message }); }
+    const before = clone(S.aiNotes);
+    try { S.aiNotes[key] = tr ? { ...note(), reviewedAt: new Date().toISOString() } : note();
+      /* new text: versions in other languages are out of date, so drop them. An approved translation leaves the original in place. */
+      if (!tr) LKEYS().forEach(l => { const k = noteKey(baseKey, l); if (k !== key) { delete S.aiNotes[k]; delete S.aiTr[k]; delete failed[k]; } });
+      await C.dsPut('ai-notes', S.aiNotes); delete S.aiDraft[key]; delete S.aiTr[key]; renderReports(); }
+    catch (e) { S.aiNotes = before; out.value += '\n\n' + L('Save failed: {error}', { error: e.message }); }
   };
 }
 
@@ -298,9 +316,10 @@ function bindEditor(dlg) {
 
 // ------------------------------------------------------------------ settings
 function renderSettings() {
+  if (!C.isAdmin()) return;
   const st = S.aiSettings || {}, cfg = S.cfgSrc, ms = S.mapSettings, th = S.theme, T = s => esc(L(s));
   const sel = (id, opts, cur) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(cur) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
-  $app().innerHTML = `<div class="grid g2" style="margin-top:16px">
+  $app().innerHTML = `<div class="grid g2 settings" style="margin-top:16px">
   <div>
   <div class="card"><h3>${T('Language and translations')}</h3>
    <div class="form"><div class="row"><label>${T('Interface and report language')}${sel('lang-sel', Object.entries(C.LANGS).map(([k, l]) => [k, l.native]), C.lang())}</label></div>
@@ -314,19 +333,19 @@ function renderSettings() {
     <label>${T('Basemap')}${sel('m-basemap', Object.entries(C.map.BASEMAPS).map(([k, b]) => [k, L(b.label)]), ms.basemap)}</label>
     <label>${T('Custom tile URL')} <span class="muted small">({z}/{x}/{y}, {s})</span><input id="m-url" dir="ltr" value="${esc(ms.customUrl)}" placeholder="https://…/{z}/{x}/{y}.png"></label>
     <label>${T('Custom attribution')}<input id="m-attr" value="${esc(ms.customAttribution)}"></label>
-    <div class="row"><label>${T('Basemap opacity')}<input id="m-op" type="number" min="0.1" max="1" step="0.05" value="${ms.opacity}"></label><label>${T('Map height (px)')}<input id="m-h" type="number" min="200" step="20" value="${ms.height}"></label></div>
-    <div class="row"><label>${T('Region border')}<input id="m-bc" type="color" value="${esc(ms.borderColor)}"></label><label>${T('width')}<input id="m-bw" type="number" step="0.1" min="0" value="${ms.borderWidth}"></label>
+    <div class="row"><label>${T('Basemap opacity')}<input id="m-op" type="number" min="0.1" max="1" step="0.05" value="${esc(ms.opacity)}"></label><label>${T('Map height (px)')}<input id="m-h" type="number" min="200" step="20" value="${esc(ms.height)}"></label></div>
+    <div class="row"><label>${T('Region border')}<input id="m-bc" type="color" value="${esc(ms.borderColor)}"></label><label>${T('width')}<input id="m-bw" type="number" step="0.1" min="0" value="${esc(ms.borderWidth)}"></label>
     <label class="chk"><input type="checkbox" id="m-l3" ${ms.borderLevels.includes(3) ? 'checked' : ''}> ${T('Show sub-area borders on national maps')}</label></div>
-    <div class="row"><label>${T('Sub-area border')}<input id="m-sc" type="color" value="${esc(ms.subBorderColor)}"></label><label>${T('width')}<input id="m-sw" type="number" step="0.1" min="0" value="${ms.subBorderWidth}"></label></div>
-    <div class="row"><label>${T('Area shading')}${sel('m-fill', [['score', L('By average score')], ['none', L('None (borders only)')]], ms.regionFill)}</label><label>${T('Shading opacity')}<input id="m-fo" type="number" min="0" max="1" step="0.05" value="${ms.fillOpacity}"></label></div>
-    <div class="row"><label>${T('Facility point size')}<input id="m-ps" type="number" min="2" max="20" value="${ms.pointSize}"></label><label class="chk"><input type="checkbox" id="m-lab" ${ms.showLabels ? 'checked' : ''}> ${T('Area labels')}</label>
+    <div class="row"><label>${T('Sub-area border')}<input id="m-sc" type="color" value="${esc(ms.subBorderColor)}"></label><label>${T('width')}<input id="m-sw" type="number" step="0.1" min="0" value="${esc(ms.subBorderWidth)}"></label></div>
+    <div class="row"><label>${T('Area shading')}${sel('m-fill', [['score', L('By average score')], ['none', L('None (borders only)')]], ms.regionFill)}</label><label>${T('Shading opacity')}<input id="m-fo" type="number" min="0" max="1" step="0.05" value="${esc(ms.fillOpacity)}"></label></div>
+    <div class="row"><label>${T('Facility point size')}<input id="m-ps" type="number" min="2" max="20" value="${esc(ms.pointSize)}"></label><label class="chk"><input type="checkbox" id="m-lab" ${ms.showLabels ? 'checked' : ''}> ${T('Area labels')}</label>
     <label class="chk"><input type="checkbox" id="m-un" ${ms.showUnassessed ? 'checked' : ''}> ${T('Show unassessed facilities')}</label></div>
     <h4>${T('Report look')}</h4>
     <p class="small muted">${T('Organisation line, title and footer are written in English here and translated through the interface translations.')}</p>
     <label>${T('Organisation line')}<input id="t-org" value="${esc(th.orgName)}"></label><label>${T('Report title')}<input id="t-title" value="${esc(th.reportTitle)}"></label><label>${T('Footer')}<input id="t-foot" value="${esc(th.footer)}"></label>
     <div class="row"><label>${T('Main colour')}<input id="t-acc" type="color" value="${esc(th.accent)}"></label><label>${T('Heading colour')}<input id="t-acc2" type="color" value="${esc(th.accent2)}"></label>
     <label>${T('Low')}<input id="t-low" type="color" value="${esc(th.bandColors.LOW)}"></label><label>${T('Developing')}<input id="t-dev" type="color" value="${esc(th.bandColors.DEV)}"></label><label>${T('Good')}<input id="t-good" type="color" value="${esc(th.bandColors.GOOD)}"></label><label>${T('Not assessed')}<input id="t-na" type="color" value="${esc(th.naColor)}"></label></div>
-    <label>${T('Font')}${sel('t-font', [['Segoe UI', 'Segoe UI'], ['Arial', 'Arial'], ['Calibri', 'Calibri'], ['Georgia', 'Georgia'], ['Roboto', 'Roboto'], ['Tahoma', 'Tahoma'], ['Noto Sans Arabic', 'Noto Sans Arabic']], th.font)}</label>
+    <label>${T('Font')}${sel('t-font', C.FONTS.map(f => [f, f]), th.font)}</label>
     <div class="row"><button class="btn secondary" id="m-preview">${T('Preview')}</button><button class="btn" id="m-save">${T('Save for all users')}</button><button class="btn secondary" id="m-reset">${T('Reset to defaults')}</button></div><div id="m-msg" class="small"></div>
    </div><div id="m-prev" style="margin-top:12px"></div></div></div>
   <div>
@@ -340,6 +359,13 @@ function renderSettings() {
    <label>${T('Call mode')}${sel('ai-mode', [['route', L('Through DHIS2 route (recommended)')], ['browser', L('Direct from browser (local LLM only)')]], st.mode || 'route')}</label></div>
    <div class="row"><button class="btn" id="ai-save-p">${T('Save provider')}</button><button class="btn secondary" id="ai-test">${T('Test connection')}</button></div><div id="ai-msg" class="small"></div>
    <div class="small muted">${T('Route')}: ${st.routeId ? esc(st.routeId) : T('not created')}${st.keySetAt ? ' · ' + T('key set') + ' ' + esc(st.keySetAt.slice(0, 10)) : ''}. ${T('A local LLM must be reachable from the DHIS2 server (see route.remote_servers_allowed in dhis.conf).')}</div></div></div>
+  <div class="card" style="margin-top:16px"><h3>${T('Organisation unit levels')}</h3>
+   <p class="small muted">${T('Choose which levels of this DHIS2 hierarchy are used as regions and sub-areas in reports and maps.')}</p>
+   <div class="form"><div class="row"><label>${T('Regions')}<select id="ou-reg"></select></label><label>${T('Sub-areas')}<select id="ou-sub"></select></label></div>
+   <div class="row"><button class="btn secondary" id="ou-save">${T('Save levels')}</button></div></div><div id="ou-msg" class="small"></div></div>
+  <div class="card" style="margin-top:16px"><h3>${T('Access and security')}</h3>
+   <p class="small muted">${T('Saved settings can be read by users of this app and changed only by the user group CLEARPLUS_ADMIN. The AI route can be used only by the groups CLEARPLUS_ADMIN and CLEARPLUS_VIEWER.')}</p>
+   <div id="acc-msg" class="small">${T('Checking…')}</div><div class="row" style="margin-top:8px"><button class="btn secondary" id="acc-apply">${T('Apply access settings')}</button></div></div>
   <div class="card" style="margin-top:16px"><h3>${T('Questionnaire configuration')}</h3>
    <table><tr><td>${T('Version')}</td><td><b>${esc(cfg?.version || '–')}</b></td></tr><tr><td>${T('Rated items / context fields')}</td><td>${cfg ? cfg.items.length + ' / ' + cfg.context.length : '–'}</td></tr>
    <tr><td>${T('Red-flag items')}</td><td>${cfg ? cfg.items.filter(i => i.redFlag).length : '–'}</td></tr><tr><td>${T('Custom report templates')}</td><td>${(S.templates || []).length}</td></tr>
@@ -349,7 +375,22 @@ function renderSettings() {
    <div class="row"><input type="file" id="cfg-file" accept=".json"><button class="btn secondary" id="cfg-up">${T('Upload config')}</button><button class="btn secondary" id="cfg-dl">${T('Download current')}</button><button class="btn secondary" id="ind-save">${T('Save indicator settings')}</button></div><div id="cfg-msg" class="small"></div></div>
   </div></div>`;
   const msg = (id, t, ok) => { $('#' + id).innerHTML = `<span class="${ok ? 'pos' : 'neg'}">${esc(t)}</span>`; };
-  $('#lang-sel').onchange = async e => { C.setLang(e.target.value); const ls = document.getElementById('lang-switch'); if (ls) ls.value = e.target.value; if (S.cfgSrc) { await C.localizeConfig(); S.results = {}; S.events.forEach(ev => { S.results[ev.event] = C.compute(ev); }); } renderSettings(); };
+  const fillLevels = list => { const opts = (cur, none) => (none ? `<option value="">${T('None')}</option>` : '') + list.map(l => `<option value="${esc(l.level)}" ${l.level === cur ? 'selected' : ''}>${esc(l.level)} · ${esc(l.displayName)}</option>`).join('');
+    if (!$('#ou-reg')) return; $('#ou-reg').innerHTML = opts(S.levels.region); $('#ou-sub').innerHTML = opts(S.levels.sub, true); };
+  C.api('/organisationUnitLevels?fields=level,displayName&order=level:asc&paging=false').then(j => fillLevels(j.organisationUnitLevels || [])).catch(e => { if ($('#ou-msg')) msg('ou-msg', L('Could not read the levels: {error}', { error: e.message }), false); });
+  $('#ou-save').onclick = async () => { const region = +$('#ou-reg').value, sub = $('#ou-sub').value ? +$('#ou-sub').value : null;
+    try { if (!region) return; if (sub && sub <= region) throw new Error(L('Sub-areas must be below regions.'));
+      const n = C.cleanLevels({ region, sub }); await C.dsPut('org-units', n); S.levels = n; if (S.cfg) await C.loadData(); C.saveView(); msg('ou-msg', L('Saved for all users.'), true); preview(); }
+    catch (e) { msg('ou-msg', L('Save failed: {error}', { error: e.message }), false); } };
+  const showAccess = r => { const el = $('#acc-msg'); if (!el) return; const l = [];
+    if (r.missingGroups.length) l.push([0, L('User groups not found: {groups}. Import clearplus_user_groups.json, then apply the access settings.', { groups: r.missingGroups.join(', ') })]);
+    if (r.open.length) l.push([0, L('Access needs correcting for: {names}.', { names: r.open.join(', ') })]);
+    if (!l.length) l.push([1, L('Access is restricted as intended.')]);
+    el.innerHTML = l.map(([ok, t]) => `<div class="${ok ? 'pos' : 'neg'}">${esc(t)}</div>`).join(''); };
+  const accFail = e => { if ($('#acc-msg')) msg('acc-msg', L('Could not check access: {error}', { error: e.message }), false); };
+  C.checkAccess().then(showAccess).catch(accFail);
+  $('#acc-apply').onclick = async () => { const b = $('#acc-apply'); b.disabled = true; try { msg('acc-msg', L('Saving…'), true); showAccess(await C.applyAccess()); } catch (e) { accFail(e); } b.disabled = false; };
+  $('#lang-sel').onchange = async e => { C.setLang(e.target.value); const ls = document.getElementById('lang-switch'); if (ls) ls.value = e.target.value; if (S.cfgSrc) { await C.localizeConfig(); C.recompute(); } renderSettings(); };
   $('#tr-open').onclick = () => openTranslations();
   $('#tr-pull').onclick = async () => {
     try { msg('tr-pull-msg', L('Reading translations from DHIS2…'), true); const c = S.cfgSrc, q = `filter=code:like:${encodeURIComponent(c.dePrefix)}&paging=false`, out = {};
@@ -361,21 +402,24 @@ function renderSettings() {
       msg('tr-pull-msg', L('{n} translated objects saved to dhis2_overrides.json.', { n: Object.keys(out).length }), true); }
     catch (e) { msg('tr-pull-msg', L('Save failed: {error}', { error: e.message }), false); } };
   const readLook = () => ({
-    map: { ...S.mapSettings, basemap: $('#m-basemap').value, customUrl: $('#m-url').value.trim(), customAttribution: $('#m-attr').value.trim(), opacity: +$('#m-op').value, height: +$('#m-h').value,
+    map: C.cleanMap({ ...S.mapSettings, basemap: $('#m-basemap').value, customUrl: $('#m-url').value.trim(), customAttribution: $('#m-attr').value.trim(), opacity: +$('#m-op').value, height: +$('#m-h').value,
       borderColor: $('#m-bc').value, borderWidth: +$('#m-bw').value, borderLevels: $('#m-l3').checked ? [2, 3] : [2], subBorderColor: $('#m-sc').value, subBorderWidth: +$('#m-sw').value,
-      regionFill: $('#m-fill').value, fillOpacity: +$('#m-fo').value, pointSize: +$('#m-ps').value, showLabels: $('#m-lab').checked, showUnassessed: $('#m-un').checked },
-    theme: { ...S.theme, orgName: $('#t-org').value, reportTitle: $('#t-title').value, footer: $('#t-foot').value, accent: $('#t-acc').value, accent2: $('#t-acc2').value, naColor: $('#t-na').value, font: $('#t-font').value,
-      bandColors: { LOW: $('#t-low').value, DEV: $('#t-dev').value, GOOD: $('#t-good').value } } });
+      regionFill: $('#m-fill').value, fillOpacity: +$('#m-fo').value, pointSize: +$('#m-ps').value, showLabels: $('#m-lab').checked, showUnassessed: $('#m-un').checked }),
+    theme: C.cleanTheme({ ...S.theme, orgName: $('#t-org').value, reportTitle: $('#t-title').value, footer: $('#t-foot').value, accent: $('#t-acc').value, accent2: $('#t-acc2').value, naColor: $('#t-na').value, font: $('#t-font').value,
+      bandColors: { LOW: $('#t-low').value, DEV: $('#t-dev').value, GOOD: $('#t-good').value } }) });
+  const urlBad = () => { const u = $('#m-url').value.trim(); return (u || $('#m-basemap').value === 'custom') && !C.tileUrl(u); };
   const preview = () => { const l = readLook(); S.mapSettings = l.map; S.theme = l.theme; C.applyTheme();
-    if (!S.cfg || !S.events.length) return; $('#m-prev').innerHTML = renderScope({ kind: 'national' }, { name: L('Preview'), blocks: [{ t: 'map', height: 340 }] }); C.map.drawAll($('#m-prev')); };
+    if (!S.cfg || !S.events.length) return; $('#m-prev').innerHTML = renderScope({ kind: 'national' }, { name: L('Preview'), blocks: [{ t: 'map', height: 340 }] }); C.map.drawAll($('#m-prev')); loadMap($('#m-prev'), preview); };
   $('#m-preview').onclick = preview; ['m-basemap', 'm-fill', 'm-l3', 'm-lab', 'm-un'].forEach(id => $('#' + id).onchange = preview);
-  $('#m-save').onclick = async () => { try { preview(); await C.dsPut('map-settings', S.mapSettings); await C.dsPut('theme', S.theme); msg('m-msg', L('Saved for all users.'), true); } catch (e) { msg('m-msg', L('Save failed: {error}', { error: e.message }), false); } };
+  $('#m-save').onclick = async () => { try { if (urlBad()) throw new Error(L('The custom tile URL must start with https:// and contain {z}, {x} and {y}.')); preview(); await C.dsPut('map-settings', S.mapSettings); await C.dsPut('theme', S.theme); msg('m-msg', L('Saved for all users.'), true); } catch (e) { msg('m-msg', L('Save failed: {error}', { error: e.message }), false); } };
   $('#m-reset').onclick = async () => { S.mapSettings = { ...C.DEFAULT_MAP }; S.theme = clone(C.DEFAULT_THEME); C.applyTheme(); renderSettings(); };
   setTimeout(preview, 50);
   const prov = $('#ai-provider');
   prov.onchange = () => { const p = C.PROVIDERS[prov.value]; $('#ai-url').value = p.url; $('#ai-model').placeholder = p.placeholder; };
   $('#ai-save-p').onclick = async () => {
     try { const n = { ...st, provider: prov.value, url: $('#ai-url').value.trim(), model: $('#ai-model').value.trim(), temperature: +$('#ai-temp').value, language: 'auto', mode: $('#ai-mode').value, v12: true };
+      if (!C.PROVIDERS[n.provider] || !C.aiUrlOk(n.url)) throw new Error(L('The endpoint must be an https:// address (http:// only on a private network).'));
+      if (n.mode === 'browser' && (n.provider !== 'local' || !C.isLocalUrl(n.url))) throw new Error(L('Direct browser mode only accepts an address on this computer or a private network.'));
       const key = $('#ai-key').value.trim(); if (n.mode === 'route') n.routeId = await C.saveRoute(n, key, st); if (key) n.keySetAt = new Date().toISOString();
       await C.dsPut('ai-settings', n); S.aiSettings = n; msg('ai-msg', L('Saved.'), true); }
     catch (e) { msg('ai-msg', L('Save failed: {error}', { error: e.message }), false); } };
@@ -446,26 +490,35 @@ function bindTranslations(dlg) {
     if (a === 'export') { const full = {}; trKeys().forEach(k => { full[k] = trWork[k] || C.builtinDict(trLang)[k] || ''; });
       const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([JSON.stringify(full, null, 1)], { type: 'application/json' })); l.download = `clearplus-i18n-${trLang}.json`; l.click(); return; }
     if (a === 'save') { try { m.textContent = L('Saving…'); await C.dsPut('i18n-' + trLang, trWork); C.i18n.overrides[trLang] = clone(trWork);
-        if (trLang === C.lang() && S.cfgSrc) { await C.localizeConfig(); S.results = {}; S.events.forEach(ev => { S.results[ev.event] = C.compute(ev); }); }
+        if (trLang === C.lang() && S.cfgSrc) { await C.localizeConfig(); C.recompute(); }
         m.textContent = L('Saved for all users.'); } catch (err) { m.textContent = L('Save failed: {error}', { error: err.message }); } }
   });
 }
 
 // ------------------------------------------------------------------ shell
 function show(view) {
+  if (view === 'settings' && !C.isAdmin()) { if (S.cfg) view = 'reports'; else { $app().innerHTML = `<div class="empty">${esc(L('CLEAR+ is not configured yet. Ask a CLEAR+ administrator to load the configuration.'))}</div>`; return; } }
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
   if (view === 'settings') renderSettings(); else renderReports();
 }
-async function start() {
-  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => show(b.dataset.view));
-  try { await C.boot(); bindLangSwitch(); if (!S.cfg) { show('settings'); $('#cfg-msg').innerHTML = `<span class="neg">${esc(L('No configuration in dataStore clearplus/config. Upload one.'))}</span>`; return; } show('reports'); }
-  catch (e) { $app().innerHTML = `<div class="empty">${esc(L('Could not start: {error}', { error: e.message }))}</div>`; console.error(e); }
+/* DHIS2 2.41 has no global shell, so the app shows the standard DHIS2 header bar itself */
+function headerBar() {
+  const s = document.createElement('script'); s.src = 'lib/headerbar.js?v=1.2.1';
+  s.onload = () => { document.documentElement.classList.add('in-shell'); window.CLRHeaderBar.mount($('#dhis2-header'), { baseUrl: new URL(S.base, location.href).href.replace(/\/$/, ''), apiVersion: S.version, appName: 'CLEAR+ Readiness' }); };
+  s.onerror = () => console.warn('CLEAR+: header bar not loaded'); document.head.appendChild(s);
 }
-/* quick language switch in the top bar */
+async function start() {
+  /* DHIS2 2.42+ shows the app inside the global shell, which already has the header bar: hide the app name there */
+  const inShell = window.self !== window.top; document.documentElement.classList.toggle('in-shell', inShell);
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => show(b.dataset.view));
+  try { await C.boot(); if (!inShell && S.version && S.version < 42) headerBar(); $('#tabs [data-view="settings"]').hidden = !C.isAdmin(); bindLangSwitch(); if (!S.cfg) { show('settings'); if ($('#cfg-msg')) $('#cfg-msg').innerHTML = `<span class="neg">${esc(L('No configuration in dataStore clearplus/config. Upload one.'))}</span>`; return; } show('reports'); }
+  catch (e) { $app().innerHTML = `<div class="empty">${esc(L('Could not start: {error}', { error: e.message }))}</div>`; console.error('CLEAR+ could not start:', e.message); }
+}
+/* quick language switch in the app's navigation row */
 function bindLangSwitch() {
   const el = document.getElementById('lang-switch'); if (!el) return;
   el.innerHTML = Object.entries(C.LANGS).map(([k, l]) => `<option value="${k}" ${k === C.lang() ? 'selected' : ''}>${esc(l.native)}</option>`).join('');
-  el.onchange = async () => { C.setLang(el.value); if (S.cfgSrc) { await C.localizeConfig(); S.results = {}; S.events.forEach(ev => { S.results[ev.event] = C.compute(ev); }); }
+  el.onchange = async () => { C.setLang(el.value); if (S.cfgSrc) { await C.localizeConfig(); C.recompute(); }
     const v = document.querySelector('#tabs button.active'); show(v ? v.dataset.view : 'reports'); };
 }
 C.ui = { renderScope, renderCover, fullScopes, aiNoteFor, ensureNote, ensureNotes, renderReports, bookletScopes, currentScope, scopeName, curTemplate, show };

@@ -9,7 +9,7 @@ const H = (s, p) => C.th(s, p);
 const bandColor = b => b ? ({ LOW: 'var(--low)', DEV: 'var(--dev)', GOOD: 'var(--good)' }[b.code]) : 'var(--na)';
 const bandHex = b => b ? S.theme.bandColors[b.code] : S.theme.naColor;
 const bar = s => `<div class="bar"><span style="width:${s == null ? 0 : Math.max(2, s)}%;background:${bandColor(C.bandOf(s))}"></span></div>`;
-const bandTag = b => b ? `<span class="band ${b.code}">${esc(b.label)}</span>` : '<span class="muted">–</span>';
+const bandTag = b => b ? `<span class="band ${esc(b.code)}">${esc(b.label)}</span>` : '<span class="muted">–</span>';
 const riskTag = r => r ? `<span class="band ${r === 'Low' ? 'GOOD' : r === 'Medium' ? 'DEV' : 'LOW'}">${esc(L(r))}</span>` : '<span class="muted">–</span>';
 const heat = s => { const b = C.bandOf(s); return `<td class="r" style="background:${b ? ({ LOW: 'var(--lowbg)', DEV: 'var(--devbg)', GOOD: 'var(--goodbg)' }[b.code]) : '#f4f5f7'}">${pct(s)}</td>`; };
 const modName = c => (S.cfg.modules.find(m => m.code === c) || {}).name || c;
@@ -46,7 +46,7 @@ B.aiNote = { label: 'AI-assisted recommendations (saved)', group: 'Recommendatio
   if (n && n.pending) return `<div class="card ai-note"><div class="card-h"><h3>${esc(b.title || L('AI-assisted recommendations'))}</h3></div>
     <p class="muted">${esc(n.failed ? L('These recommendations exist only in {lang} and could not be translated automatically ({error}). Generate them again below the report.', { lang: L(C.LANGS[n.from].name), error: n.failed })
       : L('Translating the saved recommendations from {lang}…', { lang: L(C.LANGS[n.from].name) }))}</p></div>`;
-  return `<div class="card ai-note"><div class="card-h"><h3>${esc(b.title || L('AI-assisted recommendations'))}</h3>${n ? `<span class="muted small">${esc(L(n.draft ? 'Unsaved draft by {provider} · {model} · {date} — requires technical review' : 'Draft by {provider} · {model} · {date} — requires technical review', { provider: n.provider, model: n.model, date: (n.at || '').slice(0, 10) }))}${n.translatedFrom ? ' · ' + esc(L('machine-translated from {lang}', { lang: L(C.LANGS[n.translatedFrom].name) })) : ''}</span>` : ''}</div>
+  return `<div class="card ai-note"><div class="card-h"><h3>${esc(b.title || L('AI-assisted recommendations'))}</h3>${n ? `<span class="muted small">${esc(L(n.draft ? 'Unsaved draft by {provider} · {model} · {date} — requires technical review' : 'Draft by {provider} · {model} · {date} — requires technical review', { provider: n.provider, model: n.model, date: (n.at || '').slice(0, 10) }))}${n.translatedFrom ? ' · ' + esc(L(n.reviewedAt ? 'machine-translated from {lang}, reviewed' : 'machine-translated from {lang}, not reviewed', { lang: L((C.LANGS[n.translatedFrom] || C.LANGS.en).name) })) : ''}</span>` : ''}</div>
   ${n ? `<div class="md">${C.md(n.text)}</div>` : `<p class="muted">${esc(L('No AI recommendations saved for this scope yet. Generate them below the report and press “Save to report”.'))}</p>`}</div>`; } };
 B.methodology = { label: 'Methodology note', group: 'Layout', scopes: ['agg', 'fac'], word: 'text', render: (ctx, b) => card(b, L('Methodology'),
   `<p class="prose small">${esc(L("Scores use the CLEAR+ standard (config v{version}). High = 2, Medium = 1, Low and Don't know = 0 points; Not applicable and blank answers are excluded. Score = points ÷ (2 × answered applicable items).", { version: S.cfg.version }))}
@@ -83,13 +83,14 @@ B.map = { label: 'Map', group: 'Maps', scopes: ['agg', 'fac'], word: 'image', pa
   render: (ctx, b) => {
     const ms = S.mapSettings, metric = b.metric || 'overall', byOu = Object.fromEntries(ctx.Rall.map(r => [r.ev.orgUnit, r]));
     const regionId = ctx.regionId || (ctx.F && (S.ous[ctx.F.ev.orgUnit] || {}).region.id);
-    const level = ctx.scope === 'national' ? 2 : 3;
-    const top = (S.geo[2] || []).filter(g => !regionId || g.id === regionId);
-    const polys = level === 2 ? top : (S.geo[3] || []).filter(g => g.parent && g.parent.id === regionId);
-    const fillFor = id => { if (ms.regionFill !== 'score') return null; const rs = ctx.R.filter(r => { const o = S.ous[r.ev.orgUnit] || {}; return level === 2 ? o.region.id === id : o.sub.id === id; });
+    const bySub = ctx.scope !== 'national' && !!S.levels.sub; /* without a sub-area level, region maps show the region itself */
+    const inRegion = g => !regionId || String(g.path || '').split('/').includes(regionId);
+    const top = S.geo.region.filter(g => !regionId || g.id === regionId);
+    const polys = bySub ? S.geo.sub.filter(inRegion) : top;
+    const fillFor = id => { if (ms.regionFill !== 'score') return null; const rs = ctx.R.filter(r => { const o = S.ous[r.ev.orgUnit] || {}; return (bySub ? o.sub : o.region).id === id; });
       const v = avg(rs.map(r => metricValue(r, metric))); return v == null ? null : { c: bandHex(C.bandOf(v)), v, n: rs.length }; };
     const regions = polys.map(g => { const f = fillFor(g.id); return { id: g.id, name: g.name, geometry: g.geometry, fill: f && f.c, tip: f ? L('{v} ({n} facilities)', { v: pct(f.v), n: f.n }) : L('not assessed') }; });
-    const subs = ms.borderLevels.includes(3) && level === 2 ? (S.geo[3] || []).filter(g => !regionId || (g.parent && g.parent.id === regionId)).map(g => g.geometry) : [];
+    const subs = ms.borderLevels.includes(3) && !bySub ? S.geo.sub.filter(inRegion).map(g => g.geometry) : [];
     const inScopeOu = o => !regionId || o.region.id === regionId;
     const points = Object.values(S.ous).filter(o => o.geometry && o.geometry.type === 'Point' && inScopeOu(o)).map(o => {
       const r = byOu[o.id], v = r ? metricValue(r, metric) : null; if (!r && !ms.showUnassessed) return null;

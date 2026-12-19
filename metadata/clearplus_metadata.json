@@ -32,8 +32,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -50,8 +56,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -83,8 +95,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -119,8 +137,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -227,8 +251,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -362,8 +392,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -389,8 +425,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -416,8 +458,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -464,8 +512,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -485,8 +539,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -515,8 +575,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -539,8 +605,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -572,8 +644,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -641,8 +719,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -728,8 +812,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -782,8 +872,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -830,8 +926,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -851,8 +953,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -887,8 +995,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -917,8 +1031,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -953,8 +1073,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -980,8 +1106,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -1016,8 +1148,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -1052,8 +1190,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -1073,8 +1217,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -1118,8 +1268,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -1154,8 +1310,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -1181,8 +1343,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -1202,8 +1370,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -1244,8 +1418,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -1274,8 +1454,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   },
   {
@@ -1301,8 +1487,14 @@
     }
    ],
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    }
   }
  ],
@@ -7768,8 +7960,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -7819,8 +8017,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -7870,8 +8074,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -7921,8 +8131,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -7969,8 +8185,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8020,8 +8242,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8068,8 +8296,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8116,8 +8350,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8167,8 +8407,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8218,8 +8464,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8266,8 +8518,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8317,8 +8575,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8368,8 +8632,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8419,8 +8689,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8470,8 +8746,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8521,8 +8803,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8572,8 +8860,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8623,8 +8917,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8674,8 +8974,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8725,8 +9031,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8776,8 +9088,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8827,8 +9145,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8878,8 +9202,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8929,8 +9259,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -8980,8 +9316,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9031,8 +9373,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9082,8 +9430,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9133,8 +9487,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9184,8 +9544,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9235,8 +9601,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9283,8 +9655,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9331,8 +9709,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9379,8 +9763,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9427,8 +9817,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9475,8 +9871,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9523,8 +9925,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9574,8 +9982,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9625,8 +10039,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9676,8 +10096,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9727,8 +10153,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9775,8 +10207,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9823,8 +10261,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9871,8 +10315,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9919,8 +10369,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -9967,8 +10423,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10015,8 +10477,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10063,8 +10531,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10111,8 +10585,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10159,8 +10639,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10207,8 +10693,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10255,8 +10747,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10303,8 +10801,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10351,8 +10855,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10399,8 +10909,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10450,8 +10966,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10501,8 +11023,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10552,8 +11080,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10603,8 +11137,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10654,8 +11194,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10705,8 +11251,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10756,8 +11308,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10807,8 +11365,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10858,8 +11422,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10909,8 +11479,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -10960,8 +11536,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11011,8 +11593,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11059,8 +11647,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11107,8 +11701,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11155,8 +11755,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11206,8 +11812,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11254,8 +11866,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11302,8 +11920,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11353,8 +11977,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11404,8 +12034,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11452,8 +12088,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11500,8 +12142,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11548,8 +12196,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11596,8 +12250,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11644,8 +12304,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11692,8 +12358,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11753,8 +12425,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11814,8 +12492,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11875,8 +12559,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11936,8 +12626,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -11997,8 +12693,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12058,8 +12760,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12119,8 +12827,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12180,8 +12894,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12241,8 +12961,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12302,8 +13028,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12363,8 +13095,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12424,8 +13162,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12485,8 +13229,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12546,8 +13296,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12607,8 +13363,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12668,8 +13430,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12729,8 +13497,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12790,8 +13564,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12851,8 +13631,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12912,8 +13698,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -12973,8 +13765,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13034,8 +13832,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13095,8 +13899,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13156,8 +13966,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13217,8 +14033,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13278,8 +14100,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13339,8 +14167,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13400,8 +14234,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13461,8 +14301,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13522,8 +14368,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13583,8 +14435,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13644,8 +14502,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13705,8 +14569,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13766,8 +14636,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13827,8 +14703,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13888,8 +14770,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -13949,8 +14837,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14010,8 +14904,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14071,8 +14971,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14132,8 +15038,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14193,8 +15105,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14254,8 +15172,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14315,8 +15239,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14376,8 +15306,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14437,8 +15373,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14498,8 +15440,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14559,8 +15507,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14620,8 +15574,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14681,8 +15641,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14742,8 +15708,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14803,8 +15775,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14864,8 +15842,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14925,8 +15909,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -14986,8 +15976,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15047,8 +16043,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15108,8 +16110,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15169,8 +16177,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15230,8 +16244,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15291,8 +16311,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15352,8 +16378,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15413,8 +16445,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15474,8 +16512,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15535,8 +16579,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15596,8 +16646,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15657,8 +16713,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15718,8 +16780,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15779,8 +16847,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15840,8 +16914,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15901,8 +16981,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -15962,8 +17048,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16023,8 +17115,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16084,8 +17182,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16145,8 +17249,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16206,8 +17316,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16267,8 +17383,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16328,8 +17450,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16389,8 +17517,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16450,8 +17584,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16511,8 +17651,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16572,8 +17718,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16633,8 +17785,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16694,8 +17852,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16755,8 +17919,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16816,8 +17986,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16877,8 +18053,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16938,8 +18120,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -16999,8 +18187,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17060,8 +18254,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17121,8 +18321,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17182,8 +18388,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17243,8 +18455,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17304,8 +18522,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17365,8 +18589,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17426,8 +18656,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17487,8 +18723,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17548,8 +18790,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17609,8 +18857,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17670,8 +18924,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17731,8 +18991,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17792,8 +19058,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17853,8 +19125,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17914,8 +19192,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -17975,8 +19259,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18036,8 +19326,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18097,8 +19393,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18158,8 +19460,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18219,8 +19527,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18280,8 +19594,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18341,8 +19661,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18402,8 +19728,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18463,8 +19795,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18524,8 +19862,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18585,8 +19929,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18646,8 +19996,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18707,8 +20063,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18768,8 +20130,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18829,8 +20197,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18890,8 +20264,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -18951,8 +20331,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19012,8 +20398,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19073,8 +20465,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19134,8 +20532,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19195,8 +20599,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19256,8 +20666,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19317,8 +20733,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19378,8 +20800,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19439,8 +20867,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19500,8 +20934,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19561,8 +21001,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19622,8 +21068,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19683,8 +21135,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19744,8 +21202,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19805,8 +21269,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19866,8 +21336,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19927,8 +21403,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -19988,8 +21470,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20049,8 +21537,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20110,8 +21604,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20171,8 +21671,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20232,8 +21738,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20293,8 +21805,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20354,8 +21872,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20415,8 +21939,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20476,8 +22006,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20537,8 +22073,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20598,8 +22140,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20659,8 +22207,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20720,8 +22274,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20781,8 +22341,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20842,8 +22408,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20903,8 +22475,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -20964,8 +22542,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21025,8 +22609,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21086,8 +22676,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21147,8 +22743,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21208,8 +22810,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21269,8 +22877,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21330,8 +22944,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21391,8 +23011,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21452,8 +23078,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21513,8 +23145,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21574,8 +23212,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21635,8 +23279,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21696,8 +23346,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21757,8 +23413,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21818,8 +23480,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21879,8 +23547,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -21940,8 +23614,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22001,8 +23681,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22062,8 +23748,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22123,8 +23815,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22184,8 +23882,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22245,8 +23949,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22306,8 +24016,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22367,8 +24083,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22428,8 +24150,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22489,8 +24217,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22550,8 +24284,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22611,8 +24351,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22672,8 +24418,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22733,8 +24485,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22794,8 +24552,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22855,8 +24619,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22916,8 +24686,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -22977,8 +24753,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23038,8 +24820,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23099,8 +24887,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23160,8 +24954,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23221,8 +25021,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23282,8 +25088,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23343,8 +25155,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23404,8 +25222,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23465,8 +25289,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23526,8 +25356,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23587,8 +25423,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23648,8 +25490,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23709,8 +25557,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23770,8 +25624,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23831,8 +25691,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23892,8 +25758,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -23953,8 +25825,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -24014,8 +25892,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -24075,8 +25959,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -24136,8 +26026,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -24197,8 +26093,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -24258,8 +26160,14 @@
    "aggregationType": "NONE",
    "zeroIsSignificant": false,
    "sharing": {
-    "public": "rw------",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rw------"
+     }
+    }
    },
    "translations": [
     {
@@ -24323,8 +26231,22 @@
    ],
    "organisationUnits": [],
    "sharing": {
-    "public": "rwrw----",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rwrw----"
+     },
+     "fEzdwsf35fM": {
+      "id": "fEzdwsf35fM",
+      "access": "r-rw----"
+     },
+     "dWFY46CPiF3": {
+      "id": "dWFY46CPiF3",
+      "access": "r-r-----"
+     }
+    }
    },
    "style": {
     "color": "#0f6e56",
@@ -28886,8 +30808,22 @@
     }
    ],
    "sharing": {
-    "public": "rwrw----",
-    "external": false
+    "public": "r-------",
+    "external": false,
+    "userGroups": {
+     "PcEfKTZijtc": {
+      "id": "PcEfKTZijtc",
+      "access": "rwrw----"
+     },
+     "fEzdwsf35fM": {
+      "id": "fEzdwsf35fM",
+      "access": "r-rw----"
+     },
+     "dWFY46CPiF3": {
+      "id": "dWFY46CPiF3",
+      "access": "r-r-----"
+     }
+    }
    },
    "featureType": "NONE",
    "validationStrategy": "ON_COMPLETE",
