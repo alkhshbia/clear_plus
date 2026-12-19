@@ -96,7 +96,7 @@ async function exportDOCX(kind) {
   }
   async function image(node, half) {
     const cv = await capture(node); let w = half ? HALF_PX : FULL_PX, h = Math.round(cv.height / cv.width * w); const maxH = half ? 600 : 900; if (h > maxH) { w = Math.round(w * maxH / h); h = maxH; }
-    return para([new D.ImageRun({ data: b64(cv.toDataURL('image/png')), transformation: { width: w, height: h } })], { spacing: { after: 80 } });
+    return para([new D.ImageRun({ type: 'png', data: b64(cv.toDataURL('image/png')), transformation: { width: w, height: h } })], { spacing: { after: 80 } });
   }
   function runsOf(node, fmt = {}) {
     const res = [];
@@ -203,9 +203,10 @@ async function run(what) {
   try { progress(L('Preparing…'), 0, 0);
     /* make sure the saved AI recommendations exist in the export language before rendering */
     const keys = itemsFor(kind).filter(it => it.sc).map(it => it.sc.kind === 'facility' ? 'fac:' + it.sc.event : it.sc.kind === 'region' ? 'region:' + it.sc.id : 'national');
+    await C.ensureGeo(true);
     await C.ui.ensureNotes(keys, (i, n) => progress(L('Translating AI recommendations…'), i, n));
     if (what.startsWith('pdf')) await exportPDF(kind); else await exportDOCX(kind); }
-  catch (e) { console.error(e); alertBox(L('Export failed: {error}', { error: e.message || e })); }
+  catch (e) { console.error('CLEAR+ export failed:', e.message || String(e)); alertBox(L('Export failed: {error}', { error: e.message || e })); }
   finally { const st = document.getElementById('export-stage'); if (st) st.remove(); closeVeil(); busy = false; }
 }
 function alertBox(t) { const d = document.createElement('div'); d.className = 'notice no-print'; d.textContent = t; document.getElementById('app').prepend(d); setTimeout(() => d.remove(), 8000); }

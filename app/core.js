@@ -3,8 +3,8 @@
 (function () {
 'use strict';
 const S = {
-  base: '', cfg: null, deByCode: {}, codeByDe: {}, ous: {}, regions: {}, geo: {}, events: [], latest: [], results: {}, missing: [],
-  aiSettings: null, templates: [], theme: null, mapSettings: null, aiNotes: {}, aiDraft: {}, authorities: [],
+  base: '', cfg: null, deByCode: {}, codeByDe: {}, ous: {}, regions: {}, events: [], latest: [], results: {}, missing: [],
+  aiSettings: null, templates: [], theme: null, mapSettings: null, aiNotes: {}, aiDraft: {}, authorities: [], levels: { region: 2, sub: 3 }, geo: { region: [], sub: [] }, geoLoaded: {}, geoReady: {}, truncated: false, aiTr: {}, version: 0,
   view: { template: 'policy-brief', scope: 'national', region: '', facilityEvent: '', type: '' },
 };
 const DEFAULT_THEME = { orgName: 'World Health Organization · Eastern Mediterranean Region', reportTitle: 'CLEAR+ Climate and Emergency Readiness of Health Facilities',
@@ -31,6 +31,11 @@ function cleanMap(m) {
     subBorderColor: hexColor(m.subBorderColor, D.subBorderColor), subBorderWidth: clampNum(m.subBorderWidth, 0, 10, D.subBorderWidth),
     regionFill: m.regionFill === 'none' ? 'none' : 'score', fillOpacity: clampNum(m.fillOpacity, 0, 1, D.fillOpacity), pointSize: clampNum(m.pointSize, 2, 20, D.pointSize),
     showLabels: m.showLabels !== false, height: clampNum(m.height, 200, 2000, D.height), showUnassessed: m.showUnassessed !== false };
+}
+/* organisation unit levels used as regions and sub-areas; sub is null when there is no level between region and facility */
+function cleanLevels(l) {
+  l = l && typeof l === 'object' ? l : { region: 2, sub: 3 }; const ok = n => Number.isInteger(n) && n >= 1 && n <= 20, region = ok(l.region) ? l.region : 2;
+  return { region, sub: ok(l.sub) && l.sub > region ? l.sub : null };
 }
 function cleanTheme(t) {
   t = t && typeof t === 'object' ? t : {}; const D = DEFAULT_THEME, b = t.bandColors && typeof t.bandColors === 'object' ? t.bandColors : {};
@@ -108,13 +113,16 @@ async function applyAccess() { const g = await accessGroups(); for (const t of a
 async function boot() {
   const m = await fetch('manifest.webapp').then(r => r.json()).catch(() => null);
   S.base = (m && m.activities && m.activities.dhis && m.activities.dhis.href && m.activities.dhis.href !== '*') ? m.activities.dhis.href.replace(/\/$/, '') : '../../..';
-  const me = await api('/me?fields=authorities'); S.authorities = Array.isArray(me && me.authorities) ? me.authorities : [];
+  const [me, info] = await Promise.all([api('/me?fields=authorities'), api('/system/info').catch(() => null)]);
+  S.version = Number((/^2\.(\d+)/.exec((info && info.version) || '') || [])[1]) || 0;
+  S.authorities = Array.isArray(me && me.authorities) ? me.authorities : [];
   S.cfgSrc = await dsGet('config');
   await window.CLR.initI18n();
-  const [ai, tpl, theme, map, notes] = await Promise.all([dsGet('ai-settings'), dsGet('templates'), dsGet('theme'), dsGet('map-settings'), dsGet('ai-notes')]);
+  const [levels, ai, tpl, theme, map, notes] = await Promise.all([dsGet('org-units'), dsGet('ai-settings'), dsGet('templates'), dsGet('theme'), dsGet('map-settings'), dsGet('ai-notes')]);
   S.aiSettings = ai || { provider: 'openai', model: '', temperature: 0.2, language: 'auto', mode: 'route' };
   /* settings saved before v1.2 had no “auto” language: follow the interface language unless re-saved */
   if (!S.aiSettings.v12 && (!S.aiSettings.language || S.aiSettings.language === 'English')) S.aiSettings.language = 'auto';
+  S.levels = cleanLevels(levels);
   S.templates = Array.isArray(tpl) ? tpl : [];
   S.theme = cleanTheme(theme); S.mapSettings = cleanMap(map);
   S.aiNotes = notes || {};
@@ -149,7 +157,7 @@ async function localizeConfig() {
       (o.optionSets || []).forEach(os => { const key = os.code.slice(src.dePrefix.length).replace(/_MS$/, ''); const lab = cfg.optionLabels[key];
         (os.options || []).forEach(op => { const v = op.displayName && op.displayName !== op.name ? op.displayName : null; if (!v) return;
           if (lab && op.code in lab) lab[op.code] = v; if (key === 'HAZ_ALL' && cfg.hazards[op.code]) cfg.hazards[op.code].label = v; }); });
-    } catch (e) { console.warn('CLEAR+: could not load metadata translations', e); }
+    } catch (e) { console.warn('CLEAR+: could not load metadata translations:', e.message); }
   }
   S.cfg = cfg;
 }
@@ -166,31 +174,48 @@ async function loadData() {
   S.deByCode = {}; S.codeByDe = {};
   des.dataElements.forEach(d => { S.deByCode[d.code] = d.id; S.codeByDe[d.id] = d.code; });
   S.missing = [...S.cfg.items.map(i => i.code), ...S.cfg.context.map(c => c.code)].filter(c => !S.deByCode[c]);
-  const prog = await api(`/programs/${S.cfg.programId}?fields=id,organisationUnits[id,name,level,path,geometry,ancestors[id,name,level]]`);
-  S.ous = {}; S.regions = {};
+  /* start-up loads names and the hierarchy only; coordinates and boundaries follow when a map is shown (ensureGeo) */
+  const prog = await api(`/programs/${S.cfg.programId}?fields=id,organisationUnits[id,name,level,ancestors[id,name,level]]`);
+  S.ous = {}; S.regions = {}; S.geo = { region: [], sub: [] }; S.geoLoaded = {}; S.geoReady = {};
+  const at = (o, level) => (level && (o.ancestors || []).find(a => a.level === level)) || { id: '', name: '' };
   prog.organisationUnits.forEach(o => {
-    const reg = (o.ancestors || []).find(a => a.level === 2) || { id: '', name: '' };
-    const sub = (o.ancestors || []).find(a => a.level === 3) || { id: '', name: '' };
-    S.ous[o.id] = { ...o, region: reg, sub };
+    const reg = at(o, S.levels.region);
+    S.ous[o.id] = { ...o, region: reg, sub: at(o, S.levels.sub) };
     if (reg.id) S.regions[reg.id] = reg.name;
   });
-  S.geo = {};
-  for (const L of [2, 3]) {
-    try {
-      const j = await api(`/organisationUnits?filter=level:eq:${L}&fields=id,name,parent[id],geometry&paging=false`);
-      S.geo[L] = (j.organisationUnits || []).filter(u => u.geometry && /Polygon/.test(u.geometry.type));
-    } catch (e) { S.geo[L] = []; }
+  if (S.view.region && !S.regions[S.view.region]) { S.view.region = ''; S.view.scope = 'national'; }
+  /* list of assessments without their answers, newest first; then the answers of the latest assessment of each facility.
+     Answers of older assessments are loaded only when one is opened (ensureValues). */
+  S.events = []; S.truncated = false;
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const list = listOf(await api(`/tracker/events?program=${S.cfg.programId}&fields=event,orgUnit,occurredAt,status&order=occurredAt:desc&pageSize=${PAGE}&page=${page}`));
+    S.events.push(...list); if (list.length < PAGE) break; if (page === MAX_PAGES) S.truncated = true;
   }
-  S.events = [];
-  for (let page = 1; page < 50; page++) {
-    const j = await api(`/tracker/events?program=${S.cfg.programId}&fields=event,orgUnit,occurredAt,status,updatedAt,dataValues[dataElement,value]&pageSize=200&page=${page}`);
-    const list = j.events || j.instances || [];
-    S.events.push(...list); if (list.length < 200) break;
-  }
-  S.results = {}; S.events.forEach(ev => { S.results[ev.event] = compute(ev); });
   const byOu = {};
   S.events.forEach(ev => { if (!byOu[ev.orgUnit] || ev.occurredAt > byOu[ev.orgUnit].occurredAt) byOu[ev.orgUnit] = ev; });
-  S.latest = Object.values(byOu);
+  S.latest = Object.values(byOu); S.results = {};
+  await ensureValues(S.latest);
+  S.latest = S.latest.filter(ev => S.results[ev.event]);
+}
+const PAGE = 1000, MAX_PAGES = 10, BATCH = 50;
+const listOf = j => j.events || j.instances || [];
+/* loads the answers of the given assessments, in batches, and scores them */
+async function ensureValues(evs) {
+  const todo = evs.filter(e => !e.dataValues), batches = []; for (let i = 0; i < todo.length; i += BATCH) batches.push(todo.slice(i, i + BATCH));
+  const work = async () => { for (let b; (b = batches.shift());) {
+    const got = Object.fromEntries(listOf(await api(`/tracker/events?program=${S.cfg.programId}&events=${b.map(e => e.event).join(',')}&fields=event,dataValues[dataElement,value]&pageSize=${BATCH}`)).map(e => [e.event, e]));
+    b.forEach(e => { if (got[e.event]) e.dataValues = got[e.event].dataValues || []; }); } };
+  await Promise.all([work(), work(), work(), work()]);
+  evs.forEach(e => { if (e.dataValues) S.results[e.event] = compute(e); });
+}
+function recompute() { S.results = {}; S.events.forEach(e => { if (e.dataValues) S.results[e.event] = compute(e); }); }
+/* facility coordinates and boundaries, loaded once per session; sub-area boundaries only when a map needs them */
+function ensureGeo(withSub) {
+  const ready = S.geoReady, once = (k, f) => S.geoLoaded[k] || (S.geoLoaded[k] = f().catch(e => console.warn('CLEAR+: map data not loaded:', e.message)).then(() => { ready[k] = true; }));
+  const polygons = async (k, level) => { S.geo[k] = ((await api(`/organisationUnits?filter=level:eq:${level}&fields=id,name,path,geometry&paging=false`)).organisationUnits || []).filter(u => u.geometry && /Polygon/.test(u.geometry.type)); };
+  return Promise.all([
+    once('points', async () => { (await api(`/programs/${S.cfg.programId}?fields=organisationUnits[id,geometry]`)).organisationUnits.forEach(o => { if (S.ous[o.id]) S.ous[o.id].geometry = o.geometry; }); }),
+    once('region', () => polygons('region', S.levels.region)), withSub && S.levels.sub ? once('sub', () => polygons('sub', S.levels.sub)) : null]);
 }
 
 // ------------------------------------------------------------------ scoring engine
@@ -326,5 +351,6 @@ async function saveRoute(n, key, prev) {
 
 Object.assign(window.CLR = window.CLR || {}, { S, DEFAULT_THEME, DEFAULT_MAP, esc, pct, num, round, avg, multi, api, dsGet, dsPut, boot, loadData, saveView, applyTheme,
   bandOf, riskBand, scoreOf, compute, localizeConfig, PROVIDERS, SYSTEM_PROMPT, callAI, saveRoute,
-  FONTS, cleanMap, cleanTheme, tileUrl, aiUrlOk, isLocalUrl, isAdmin, checkAccess, applyAccess });
+  FONTS, cleanMap, cleanTheme, tileUrl, aiUrlOk, isLocalUrl, isAdmin, checkAccess, applyAccess,
+  cleanLevels, ensureValues, ensureGeo, recompute });
 })();

@@ -14,7 +14,7 @@ The app is available in English, French and Arabic.
 | | |
 |---|---|
 | **DHIS2 App Hub** | [CLEAR+ Readiness](https://apps.dhis2.org/app/868c7d6a-2869-4cfe-833a-d8dbd32ef533) by WHO EMRO. Submitted 15 Dec 2026 and waiting for approval by the DHIS2 core team; the link works once the app is approved. |
-| **App version** | 1.2.1 · DHIS2 2.43 (version 1.2.0 was tested on 2.43.1) |
+| **App version** | 1.2.1 · DHIS2 2.41 to 2.43 (version 1.2.0 was tested on 2.43.1; testing of 1.2.1 on 2.41, 2.42 and 2.43 is pending) |
 | **Questionnaire** | 1.0.0-pilot · 207 rated items and 79 context fields in 9 modules |
 | **Pilot** | Djibouti demo server, with dummy demonstration data only (8 fictitious assessments) |
 
@@ -49,6 +49,7 @@ metadata/     clearplus_user_groups.json  the three user groups, imported once b
               clearplus_metadata.json   program, data elements, option sets, sections, rules, translations (fr, ar)
               clearplus_config.json     app configuration, loaded into dataStore clearplus/config
               clearplus_test_events.json  8 dummy assessments for demonstration only (fictitious data)
+package.json  npm libraries and build (package-lock.json, scripts/)
 generator/    master.py (questionnaire source of truth), build.py (metadata + config generator), i18n/ (translations)
 docs/         User guideline (md, pdf), implementation guide, questionnaire master (xlsx), reference/ (original CLEAR+ tool files)
 ```
@@ -67,8 +68,9 @@ docs/         User guideline (md, pdf), implementation guide, questionnaire mast
 2. **Import the metadata.** In the Import/Export app, choose *Metadata import* and import `metadata/clearplus_metadata.json`. Run a dry run first, then *Create and update*. The import contains no organisation units: assign the program to your facilities afterwards in the Maintenance app.
 3. **Install the app.** Either install *CLEAR+ Readiness* from the App Hub (App Management) once it is approved, or upload `release/clearplus-app-1.2.1.zip` in App Management. Add the app and its authority `CLEARPLUS_ADMIN` to the administrators' user role.
 4. **Load the configuration.** Open CLEAR+ Readiness → Settings → *Upload config* and choose `metadata/clearplus_config.json`. The app restricts access to each setting when it first saves it. If you load the configuration through the API instead, press *Apply access settings* in Settings → Access and security afterwards.
-5. **Optional: AI provider.** In Settings → AI provider, choose the provider and model and enter the key. The app creates a private DHIS2 route with a 60-second timeout, shared only with the CLEAR+ Administrators and Viewers groups.
-6. **Data entry.** Facilities enter assessments in the Capture app, under the program *CLEAR+ Facility Climate and Emergency Readiness Assessment*.
+5. **Optional: AI provider.** In Settings → AI provider, choose the provider and model and enter the key. The app creates a private DHIS2 route with a 60-second timeout, shared only with the CLEAR+ Administrators and Viewers groups. Use DHIS2 2.41.6 or later on 2.41: earlier versions do not support this timeout.
+6. **Set the organisation unit levels.** In Settings → Organisation unit levels, choose which levels are regions and sub-areas. The default is levels 2 and 3.
+7. **Data entry.** Facilities enter assessments in the Capture app, under the program *CLEAR+ Facility Climate and Emergency Readiness Assessment*.
 
 ## Access and user groups
 
@@ -102,6 +104,18 @@ docs/         User guideline (md, pdf), implementation guide, questionnaire mast
 - **Data collectors:** they see the form in their language when their DHIS2 database language is set to French or Arabic.
 - **App and reports:** these follow each user's interface language. The selector in the app's navigation row overrides it.
 
+## Building the app
+
+The libraries are managed with npm and are not stored in the repository. To build the installable zip you need Node.js and the `zip` command:
+
+```bash
+npm ci
+npm run build     # fills app/lib/ and writes release/clearplus-app-<version>.zip
+npm audit         # checks the libraries for known security issues
+```
+
+`npm audit` currently reports three moderate entries with no fix available. All come from i18next, which the DHIS2 header bar uses. The header bar is loaded only on DHIS2 2.41.
+
 ## Changing the questionnaire
 
 ```bash
@@ -128,13 +142,13 @@ AI tools were used to build the app: they generated most of the app code, metada
 
 ## Licence
 
-The code, metadata and documentation written for this project are released under the [BSD 3-Clause licence](LICENSE). The original CLEAR+ tool files in `docs/reference/` are not covered by it and stay under their owners' terms. The bundled libraries (docx, html2canvas, jsPDF) are under the MIT licence: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The code, metadata and documentation written for this project are released under the [BSD 3-Clause licence](LICENSE). The original CLEAR+ tool files in `docs/reference/` are not covered by it and stay under their owners' terms. The bundled libraries keep their own open-source licences: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Notes
 
 - The data shown on the Djibouti demo server and in the screenshots are dummy data, created only to demonstrate the app. Delete the 8 test assessments (comment “TEST DATA”) before any pilot.
 
 - The French and Arabic translations need review by native speakers before country use.
-- AI-generated recommendations are drafts that require technical review. Only computed summaries are sent to the AI provider; respondent names are never sent.
+- AI-generated recommendations are drafts that require technical review. Only computed summaries are sent to the AI provider; respondent names are never sent. Automatic translations are labelled as not reviewed, and are stored only after an administrator approves them.
 
 Developed by WHO EMRO (Information Systems and Digital Health).

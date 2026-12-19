@@ -500,7 +500,21 @@ window.CLR_I18N = {
 "Could not check access: {error}": "Impossible de vérifier l'accès : {error}",
 "The custom tile URL must start with https:// and contain {z}, {x} and {y}.": "L'URL de tuiles personnalisée doit commencer par https:// et contenir {z}, {x} et {y}.",
 "The endpoint must be an https:// address (http:// only on a private network).": "Le point d'accès doit être une adresse https:// (http:// uniquement sur un réseau privé).",
-"CLEAR+ is not configured yet. Ask a CLEAR+ administrator to load the configuration.": "CLEAR+ n'est pas encore configuré. Demandez à un administrateur CLEAR+ de charger la configuration."
+"CLEAR+ is not configured yet. Ask a CLEAR+ administrator to load the configuration.": "CLEAR+ n'est pas encore configuré. Demandez à un administrateur CLEAR+ de charger la configuration.",
+"machine-translated from {lang}, reviewed": "traduit automatiquement depuis : {lang}, relu",
+"machine-translated from {lang}, not reviewed": "traduit automatiquement depuis : {lang}, non relu",
+"Approve and save translation": "Approuver et enregistrer la traduction",
+"Machine translation, not reviewed. Compare it with the original and correct it before approving. Until it is approved, it is not stored for other users.": "Traduction automatique non relue. Comparez-la à l'original et corrigez-la avant de l'approuver. Tant qu'elle n'est pas approuvée, elle n'est pas enregistrée pour les autres utilisateurs.",
+"Show the original": "Afficher l'original",
+"Loading assessment…": "Chargement de l'évaluation…",
+"Only the {n} most recent assessments are loaded.": "Seules les {n} évaluations les plus récentes sont chargées.",
+"Organisation unit levels": "Niveaux des unités d'organisation",
+"Choose which levels of this DHIS2 hierarchy are used as regions and sub-areas in reports and maps.": "Choisissez les niveaux de la hiérarchie DHIS2 utilisés comme régions et sous-zones dans les rapports et les cartes.",
+"Regions": "Régions",
+"Sub-areas": "Sous-zones",
+"Save levels": "Enregistrer les niveaux",
+"Could not read the levels: {error}": "Impossible de lire les niveaux : {error}",
+"Sub-areas must be below regions.": "Les sous-zones doivent être à un niveau inférieur aux régions."
 },
 "ar": {
 "Overall readiness": "الجاهزية العامة",
@@ -1002,6 +1016,20 @@ window.CLR_I18N = {
 "Could not check access: {error}": "تعذّر التحقق من الوصول: {error}",
 "The custom tile URL must start with https:// and contain {z}, {x} and {y}.": "يجب أن يبدأ عنوان الخرائط المخصص بـ https:// وأن يحتوي على {z} و{x} و{y}.",
 "The endpoint must be an https:// address (http:// only on a private network).": "يجب أن يكون عنوان الخدمة من نوع https:// (ويُسمح بـ http:// على شبكة خاصة فقط).",
-"CLEAR+ is not configured yet. Ask a CLEAR+ administrator to load the configuration.": "لم يتم إعداد CLEAR+ بعد. اطلب من أحد مسؤولي CLEAR+ تحميل ملف الإعداد."
+"CLEAR+ is not configured yet. Ask a CLEAR+ administrator to load the configuration.": "لم يتم إعداد CLEAR+ بعد. اطلب من أحد مسؤولي CLEAR+ تحميل ملف الإعداد.",
+"machine-translated from {lang}, reviewed": "مترجم آلياً من: {lang}، تمت مراجعته",
+"machine-translated from {lang}, not reviewed": "مترجم آلياً من: {lang}، لم تتم مراجعته",
+"Approve and save translation": "اعتماد الترجمة وحفظها",
+"Machine translation, not reviewed. Compare it with the original and correct it before approving. Until it is approved, it is not stored for other users.": "ترجمة آلية لم تتم مراجعتها. قارنها بالنص الأصلي وصححها قبل اعتمادها. ولن تُحفظ للمستخدمين الآخرين قبل اعتمادها.",
+"Show the original": "عرض النص الأصلي",
+"Loading assessment…": "جارٍ تحميل التقييم…",
+"Only the {n} most recent assessments are loaded.": "يتم تحميل أحدث {n} من التقييمات فقط.",
+"Organisation unit levels": "مستويات الوحدات التنظيمية",
+"Choose which levels of this DHIS2 hierarchy are used as regions and sub-areas in reports and maps.": "اختر مستويات التسلسل الهرمي في DHIS2 المستخدمة كمناطق ومناطق فرعية في التقارير والخرائط.",
+"Regions": "المناطق",
+"Sub-areas": "المناطق الفرعية",
+"Save levels": "حفظ المستويات",
+"Could not read the levels: {error}": "تعذّرت قراءة المستويات: {error}",
+"Sub-areas must be below regions.": "يجب أن تكون المناطق الفرعية في مستوى أدنى من المناطق."
 }
 };

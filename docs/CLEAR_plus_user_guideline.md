@@ -70,7 +70,7 @@ The AI panel under each report drafts recommendations from the computed results 
 
 AI text is a draft for technical review: check every figure against the report before sharing. Generate and save separately for each region you want covered in the full report.
 
-The AI always writes in the language you are working in. Saved recommendations are kept per language: opening a report in another language translates the saved text automatically, if you can use the AI connection, and marks it “machine-translated”. Saving new text in one language replaces the other language versions, which are translated again when next needed.
+The AI always writes in the language you are working in. Saved recommendations are kept per language: opening a report in another language translates the saved text automatically, if you can use the AI connection, and marks it “machine-translated, not reviewed”. An administrator compares it with the original, corrects it and presses **Approve and save translation**. Saving new text in one language replaces the other language versions, which are translated again when next needed.
 
 ## 6. Languages
 
@@ -87,6 +87,7 @@ In Arabic PDF exports the footer shows only the date and page number. Word expor
 ## 7. Administration
 
 - **Access and security** (Settings): shows whether saved settings and the AI route are restricted to the right user groups. **Apply access settings** corrects them. Settings is visible only to users with the CLEARPLUS_ADMIN authority or ALL.
+- **Organisation unit levels** (Settings): choose which hierarchy levels are used as regions and sub-areas. The default is levels 2 and 3. Choose *None* if there is no level between regions and facilities.
 - **AI provider** (Settings): OpenAI, Anthropic Claude, DeepSeek, a local OpenAI-compatible model (Ollama, LM Studio, vLLM) or another compatible endpoint. The key is stored only in a DHIS2 route on the server. Use **Test connection** after saving. The app sets the route's time limit to 60 seconds; never edit the route outside the app, as that erases the stored key.
 - **Map and look** (Settings): basemap, border colours and widths, sub-area borders, area shading, point size, labels; organisation line, title, footer, colours and font. **Preview**, then **Save for all users**.
 - **Interface translations** (Settings): search any label or sentence, edit the French or Arabic text, then **Save for all users**. Export and import JSON to share translations between servers. Questions and answer options are translated in the Maintenance or Translations app.

@@ -8,7 +8,7 @@
   "icons": { "48": "icon.png", "128": "icon.png" },
   "developer": { "name": "WHO EMRO", "url": "https://www.emro.who.int" },
   "default_locale": "en",
-  "minDHIS2Version": "2.43",
+  "minDHIS2Version": "2.41",
   "maxDHIS2Version": "2.43",
   "authorities": ["CLEARPLUS_ADMIN"],
   "activities": { "dhis": { "href": "*", "namespace": "clearplus" } }

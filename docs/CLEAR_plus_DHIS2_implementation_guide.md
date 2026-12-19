@@ -29,6 +29,9 @@ Server: https://play.hispmena.org/djibouti (DHIS2 2.43.1) · Questionnaire versi
 - **Other users:** they can read and export reports and generate AI drafts if they can use the route, but cannot save templates, recommendations or settings.
 - **How it is enforced:** the app reserves the `clearplus` dataStore namespace. Each key is public read-only and writable by `CLEARPLUS_ADMIN`. The AI route has no public access. Settings → **Access and security** checks this and can correct it.
 - **Stored look settings** (map and theme) are validated when loaded and before saving, and escaped when shown.
+- **Organisation unit levels** (Settings): choose which hierarchy levels are used as regions and sub-areas. The default is levels 2 and 3. Choose *None* if there is no level between regions and facilities.
+- **Loading:** at start-up the app loads the list of assessments (the 10,000 most recent at most, with a notice if there are more) and the answers of each facility's latest one. Older answers and map data load when needed.
+- **DHIS2 2.41:** the app shows the standard DHIS2 header bar. From 2.42 the global shell provides it.
 
 ### Upgrading a server from 1.2.0
 
@@ -70,10 +73,10 @@ Translations exist at three levels. DHIS2 users can edit all of them without cha
 - **Choosing the language.** The app follows the user's DHIS2 interface language by default. The selector in the navigation row overrides it for that browser. Arabic switches the whole app and the exports to right-to-left.
 - **Capture form language.** Data collectors see the Arabic or French form when their DHIS2 database language (`keyDbLocale`) is set to Arabic or French, in their profile settings.
 - **Exports.** Word files in Arabic use right-to-left paragraphs and tables. In Arabic PDFs, the footer shows only the date and page number, because the PDF library cannot write Arabic text.
-- **AI answers.** New recommendations are always written in the language the user is working in. Saved recommendations are kept separately for each language (dataStore `clearplus/ai-notes`: `national`, `national@ar`, `national@fr`, and so on). If a report is opened, or exported, in a language that has no saved version yet, the app translates the saved version with the configured AI provider, saves it if the user is an administrator, and labels it "machine-translated" in the report. When someone saves a new version in one language, the versions in the other languages are deleted, and they are translated again from the new text when next needed.
+- **AI answers.** New recommendations are always written in the language the user is working in. Saved recommendations are kept separately for each language (dataStore `clearplus/ai-notes`: `national`, `national@ar`, `national@fr`, and so on). If a report is opened, or exported, in a language that has no saved version yet, the app translates the saved version for that session with the configured AI provider and labels it "machine-translated, not reviewed". An administrator can compare it with the original, correct it and press **Approve and save translation**; only then is it stored. Translations stored by version 1.2.0 also show as not reviewed until approved. When someone saves a new version in one language, the versions in the other languages are deleted, and they are translated again from the new text when next needed.
 - **AI route time limit.** DHIS2 routes stop a call after 5 seconds by default, which is too short for AI answers. The app now creates the route with a 60-second limit (`responseTimeoutSeconds`). Do not edit the route with PATCH or PUT outside the app: doing so erases the stored API key.
 - **Keeping DHIS2 edits when regenerating metadata.** Before re-running `build.py` after a questionnaire change, open Settings → *Download questionnaire translations* and save the file as `i18n/dhis2_overrides.json`. `build.py` merges it over the built-in translations (`i18n/meta_common.py`, `i18n/items_*.py`), so translations edited on the server are not overwritten. New or changed questions need a French and Arabic line in `i18n/items_*.py`. `build.py` reports any missing ones.
-- **Rebuilding the interface dictionary.** `python i18n/extract.py && python i18n/make_ui.py` regenerates `app2/i18n-data.js` from `i18n/ui_tr.py` and lists untranslated strings.
+- **Rebuilding the interface dictionary.** `python i18n/extract.py && python i18n/make_ui.py` regenerates `app/i18n-data.js` from `i18n/ui_tr.py` and lists untranslated strings.
 
 ## How a questionnaire change works (no app rebuild)
 
