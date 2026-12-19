@@ -486,7 +486,21 @@ window.CLR_I18N = {
 "Complete, resource and test: {target}.": "Compléter, doter en ressources et tester : {target}.",
 "Verify and document whether this is in place: {target}.": "Vérifier et documenter si ceci est en place : {target}.",
 "Low readiness": "Préparation faible",
-"Good readiness": "Bonne préparation"
+"Good readiness": "Bonne préparation",
+"saved, but access could not be restricted ({error}). Use Settings → Access and security.": "enregistré, mais l'accès n'a pas pu être restreint ({error}). Utilisez Paramètres → Accès et sécurité.",
+"Direct browser mode only accepts an address on this computer or a private network.": "Le mode direct depuis le navigateur n'accepte qu'une adresse sur cet ordinateur ou sur un réseau privé.",
+"Only CLEAR+ administrators can save recommendations for all users.": "Seuls les administrateurs CLEAR+ peuvent enregistrer des recommandations pour tous les utilisateurs.",
+"Access and security": "Accès et sécurité",
+"Saved settings can be read by users of this app and changed only by the user group CLEARPLUS_ADMIN. The AI route can be used only by the groups CLEARPLUS_ADMIN and CLEARPLUS_VIEWER.": "Les paramètres enregistrés sont lisibles par les utilisateurs de l'application et modifiables uniquement par le groupe d'utilisateurs CLEARPLUS_ADMIN. La route IA n'est utilisable que par les groupes CLEARPLUS_ADMIN et CLEARPLUS_VIEWER.",
+"Checking…": "Vérification…",
+"Apply access settings": "Appliquer les paramètres d'accès",
+"User groups not found: {groups}. Import clearplus_user_groups.json, then apply the access settings.": "Groupes d'utilisateurs introuvables : {groups}. Importez clearplus_user_groups.json, puis appliquez les paramètres d'accès.",
+"Access needs correcting for: {names}.": "Accès à corriger pour : {names}.",
+"Access is restricted as intended.": "L'accès est restreint comme prévu.",
+"Could not check access: {error}": "Impossible de vérifier l'accès : {error}",
+"The custom tile URL must start with https:// and contain {z}, {x} and {y}.": "L'URL de tuiles personnalisée doit commencer par https:// et contenir {z}, {x} et {y}.",
+"The endpoint must be an https:// address (http:// only on a private network).": "Le point d'accès doit être une adresse https:// (http:// uniquement sur un réseau privé).",
+"CLEAR+ is not configured yet. Ask a CLEAR+ administrator to load the configuration.": "CLEAR+ n'est pas encore configuré. Demandez à un administrateur CLEAR+ de charger la configuration."
 },
 "ar": {
 "Overall readiness": "الجاهزية العامة",
@@ -974,6 +988,20 @@ window.CLR_I18N = {
 "Complete, resource and test: {target}.": "استكمال وتوفير الموارد واختبار: {target}.",
 "Verify and document whether this is in place: {target}.": "التحقق والتوثيق مما إذا كان ما يلي قائماً: {target}.",
 "Low readiness": "جاهزية منخفضة",
-"Good readiness": "جاهزية جيدة"
+"Good readiness": "جاهزية جيدة",
+"saved, but access could not be restricted ({error}). Use Settings → Access and security.": "تم الحفظ، لكن تعذّر تقييد الوصول ({error}). استخدم الإعدادات ← الوصول والأمان.",
+"Direct browser mode only accepts an address on this computer or a private network.": "لا يقبل الوضع المباشر من المتصفح إلا عنواناً على هذا الحاسوب أو على شبكة خاصة.",
+"Only CLEAR+ administrators can save recommendations for all users.": "يمكن لمسؤولي CLEAR+ فقط حفظ التوصيات لجميع المستخدمين.",
+"Access and security": "الوصول والأمان",
+"Saved settings can be read by users of this app and changed only by the user group CLEARPLUS_ADMIN. The AI route can be used only by the groups CLEARPLUS_ADMIN and CLEARPLUS_VIEWER.": "يمكن لمستخدمي هذا التطبيق قراءة الإعدادات المحفوظة، ولا يمكن تغييرها إلا لمجموعة المستخدمين CLEARPLUS_ADMIN. ولا يمكن استخدام مسار الذكاء الاصطناعي إلا للمجموعتين CLEARPLUS_ADMIN وCLEARPLUS_VIEWER.",
+"Checking…": "جارٍ التحقق…",
+"Apply access settings": "تطبيق إعدادات الوصول",
+"User groups not found: {groups}. Import clearplus_user_groups.json, then apply the access settings.": "لم يتم العثور على مجموعات المستخدمين: {groups}. استورد الملف clearplus_user_groups.json ثم طبّق إعدادات الوصول.",
+"Access needs correcting for: {names}.": "يلزم تصحيح الوصول لما يلي: {names}.",
+"Access is restricted as intended.": "الوصول مقيّد كما هو مطلوب.",
+"Could not check access: {error}": "تعذّر التحقق من الوصول: {error}",
+"The custom tile URL must start with https:// and contain {z}, {x} and {y}.": "يجب أن يبدأ عنوان الخرائط المخصص بـ https:// وأن يحتوي على {z} و{x} و{y}.",
+"The endpoint must be an https:// address (http:// only on a private network).": "يجب أن يكون عنوان الخدمة من نوع https:// (ويُسمح بـ http:// على شبكة خاصة فقط).",
+"CLEAR+ is not configured yet. Ask a CLEAR+ administrator to load the configuration.": "لم يتم إعداد CLEAR+ بعد. اطلب من أحد مسؤولي CLEAR+ تحميل ملف الإعداد."
 }
 };

@@ -1,12 +1,15 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "name": "CLEAR+ Readiness",
-  "description": "CLEAR+ readiness reports: configurable templates for policy makers, operational and province levels, facility reports, maps with basemaps, PDF and Word export, and AI-assisted recommendations. Driven by the clearplus dataStore.",
+  "description": "CLEAR+ readiness reports: configurable templates for policy makers, operational and province levels, facility reports, maps with basemaps, PDF and Word export, and AI-assisted recommendations. Driven by the clearplus dataStore. External services: map tiles (Esri, OpenStreetMap, CARTO or a custom tile server) are loaded by the browser; the optional AI provider (OpenAI, Anthropic, DeepSeek, a local model or another compatible endpoint) is called through a DHIS2 route.",
   "launch_path": "index.html",
   "appType": "APP",
   "short_name": "clearplus",
   "icons": { "48": "icon.png", "128": "icon.png" },
   "developer": { "name": "WHO EMRO", "url": "https://www.emro.who.int" },
   "default_locale": "en",
-  "activities": { "dhis": { "href": "*" } }
+  "minDHIS2Version": "2.43",
+  "maxDHIS2Version": "2.43",
+  "authorities": ["CLEARPLUS_ADMIN"],
+  "activities": { "dhis": { "href": "*", "namespace": "clearplus" } }
 }

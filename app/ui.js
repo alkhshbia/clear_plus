@@ -79,7 +79,7 @@ async function ensureNote(key) {
 Translate everything, including headings and table contents. Keep the Markdown structure, numbers, percentages and item IDs in square brackets (e.g. [ERM_01]) exactly as they are. Output only the translated Markdown, with no comments and no code block.`;
       const text = cleanAI(await C.callAI(sys, src.text));
       S.aiNotes[nk] = { text, provider: src.provider, model: src.model, at: src.at, translatedFrom: src.lang, translatedBy: S.aiSettings.model };
-      await C.dsPut('ai-notes', S.aiNotes);
+      if (C.isAdmin()) await C.dsPut('ai-notes', S.aiNotes); /* other users cannot write to the dataStore: they see the translation, it is not stored */
     } catch (e) { failed[nk] = e.message || String(e); console.warn('CLEAR+ translation failed', e); }
     finally { delete pending[nk]; }
   })();
@@ -130,7 +130,7 @@ function openFullDialog() {
 
 // ------------------------------------------------------------------ report view
 function renderReports() {
-  if (!S.cfg) return renderSettings();
+  if (!S.cfg) return show('settings');
   const t = curTemplate(), sc = currentScope();
   const groups = {}; allTemplates().forEach(x => { const g = audLabel(x); (groups[g] = groups[g] || []).push(x); });
   const regs = Object.entries(S.regions).sort((a, b) => a[1].localeCompare(b[1]));
@@ -146,7 +146,7 @@ function renderReports() {
       <button data-export="pdf-view">${esc(L('PDF · this report'))}</button><button data-export="pdf-booklet">${esc(L(t.scope === 'fac' ? 'PDF · booklet (all facilities)' : 'PDF · booklet (national + each region)'))}</button>
       <button data-export="docx-view">${esc(L('Word · this report'))}</button><button data-export="docx-booklet">${esc(L('Word · booklet'))}</button>
       <button id="b-full" class="menu-strong">${esc(L('Full report · national + regions…'))}</button></div></details>
-    <button class="btn secondary" id="b-tpl">${esc(L('Templates'))}</button></span></div>
+    ${C.isAdmin() ? `<button class="btn secondary" id="b-tpl">${esc(L('Templates'))}</button>` : ''}</span></div>
     <div class="tpl-desc no-print muted small">${esc(t.description || '')} <b>${esc(audLabel(t))}</b> · ${esc(L('{n} assessments · {f} facilities', { n: S.events.length, f: Object.keys(S.ous).length }))}</div>
     <main id="report">${S.events.length ? renderScope(sc, t) : `<div class="empty">${esc(L('No CLEAR+ assessments yet. Enter them in the Capture app.'))}</div>`}</main>
     ${S.events.length ? aiPanel(sc, t) : ''}`;
@@ -158,7 +158,7 @@ function renderReports() {
   $('#f-type').onchange = e => { S.view.type = e.target.value; C.saveView(); renderReports(); };
   $('#b-print').onclick = () => window.print();
   $('#b-full').onclick = () => { $('#m-export').open = false; openFullDialog(); };
-  $('#b-tpl').onclick = () => openEditor();
+  if ($('#b-tpl')) $('#b-tpl').onclick = () => openEditor();
   document.querySelectorAll('[data-goto]').forEach(a => a.onclick = ev => { ev.preventDefault(); const fac = allTemplates().find(x => x.scope === 'fac'); S.view.template = fac.id; S.view.facilityEvent = a.dataset.goto; C.saveView(); renderReports(); window.scrollTo(0, 0); });
   bindAi(sc, t);
   const k = context(sc, t).key, n = aiNoteFor(k);
@@ -195,8 +195,8 @@ function aiPanel(sc, t) {
   return `<section class="card no-print ai-panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(L('AI-assisted recommendations'))} · ${esc(scopeName(sc))}</h3>
     <span class="small muted">${esc(p.label)} · ${esc(S.aiSettings.model || L('model not set'))} · ${esc(L(aiLang()))} · ${esc(L('audience: {a}', { a: audLabel(t) }))}</span></div>
     <div class="row" style="margin:8px 0"><input id="ai-extra" style="flex:1" placeholder="${esc(L('Optional instruction, e.g. focus on heat and water for the 2027 budget'))}">
-    <button class="btn" id="ai-run">${esc(L('Generate'))}</button><button class="btn secondary" id="ai-save" ${n ? '' : 'disabled'}>${esc(L('Save to report'))}</button><button class="btn secondary" id="ai-data">${esc(L('Show data sent'))}</button></div>
-    <div class="small muted">${esc(L('Only the computed summary leaves DHIS2 (no respondent names). Saved text appears in the “AI-assisted recommendations” block of any report for this scope and is exported with it.'))}</div>
+    <button class="btn" id="ai-run">${esc(L('Generate'))}</button><button class="btn secondary" id="ai-save" ${n ? '' : 'disabled'}${C.isAdmin() ? '' : ' hidden'}>${esc(L('Save to report'))}</button><button class="btn secondary" id="ai-data">${esc(L('Show data sent'))}</button></div>
+    <div class="small muted">${esc(L('Only the computed summary leaves DHIS2 (no respondent names). Saved text appears in the “AI-assisted recommendations” block of any report for this scope and is exported with it.'))}${C.isAdmin() ? '' : ' ' + esc(L('Only CLEAR+ administrators can save recommendations for all users.'))}</div>
     <div class="ai-tabs"><button class="on" data-aitab="preview">${esc(L('Preview'))}</button><button data-aitab="edit">${esc(L('Edit Markdown'))}</button></div>
     <div class="md ai-preview" id="ai-prev">${n ? C.md(n.text) : `<p class="muted">${esc(L('Generated recommendations appear here, formatted.'))}</p>`}</div>
     <textarea class="ai-out" id="ai-out" rows="14" hidden placeholder="${esc(L('Markdown text. Edit before saving.'))}">${esc(n ? n.text : '')}</textarea></section>`;
@@ -298,9 +298,10 @@ function bindEditor(dlg) {
 
 // ------------------------------------------------------------------ settings
 function renderSettings() {
+  if (!C.isAdmin()) return;
   const st = S.aiSettings || {}, cfg = S.cfgSrc, ms = S.mapSettings, th = S.theme, T = s => esc(L(s));
   const sel = (id, opts, cur) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(cur) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
-  $app().innerHTML = `<div class="grid g2" style="margin-top:16px">
+  $app().innerHTML = `<div class="grid g2 settings" style="margin-top:16px">
   <div>
   <div class="card"><h3>${T('Language and translations')}</h3>
    <div class="form"><div class="row"><label>${T('Interface and report language')}${sel('lang-sel', Object.entries(C.LANGS).map(([k, l]) => [k, l.native]), C.lang())}</label></div>
@@ -314,19 +315,19 @@ function renderSettings() {
     <label>${T('Basemap')}${sel('m-basemap', Object.entries(C.map.BASEMAPS).map(([k, b]) => [k, L(b.label)]), ms.basemap)}</label>
     <label>${T('Custom tile URL')} <span class="muted small">({z}/{x}/{y}, {s})</span><input id="m-url" dir="ltr" value="${esc(ms.customUrl)}" placeholder="https://…/{z}/{x}/{y}.png"></label>
     <label>${T('Custom attribution')}<input id="m-attr" value="${esc(ms.customAttribution)}"></label>
-    <div class="row"><label>${T('Basemap opacity')}<input id="m-op" type="number" min="0.1" max="1" step="0.05" value="${ms.opacity}"></label><label>${T('Map height (px)')}<input id="m-h" type="number" min="200" step="20" value="${ms.height}"></label></div>
-    <div class="row"><label>${T('Region border')}<input id="m-bc" type="color" value="${esc(ms.borderColor)}"></label><label>${T('width')}<input id="m-bw" type="number" step="0.1" min="0" value="${ms.borderWidth}"></label>
+    <div class="row"><label>${T('Basemap opacity')}<input id="m-op" type="number" min="0.1" max="1" step="0.05" value="${esc(ms.opacity)}"></label><label>${T('Map height (px)')}<input id="m-h" type="number" min="200" step="20" value="${esc(ms.height)}"></label></div>
+    <div class="row"><label>${T('Region border')}<input id="m-bc" type="color" value="${esc(ms.borderColor)}"></label><label>${T('width')}<input id="m-bw" type="number" step="0.1" min="0" value="${esc(ms.borderWidth)}"></label>
     <label class="chk"><input type="checkbox" id="m-l3" ${ms.borderLevels.includes(3) ? 'checked' : ''}> ${T('Show sub-area borders on national maps')}</label></div>
-    <div class="row"><label>${T('Sub-area border')}<input id="m-sc" type="color" value="${esc(ms.subBorderColor)}"></label><label>${T('width')}<input id="m-sw" type="number" step="0.1" min="0" value="${ms.subBorderWidth}"></label></div>
-    <div class="row"><label>${T('Area shading')}${sel('m-fill', [['score', L('By average score')], ['none', L('None (borders only)')]], ms.regionFill)}</label><label>${T('Shading opacity')}<input id="m-fo" type="number" min="0" max="1" step="0.05" value="${ms.fillOpacity}"></label></div>
-    <div class="row"><label>${T('Facility point size')}<input id="m-ps" type="number" min="2" max="20" value="${ms.pointSize}"></label><label class="chk"><input type="checkbox" id="m-lab" ${ms.showLabels ? 'checked' : ''}> ${T('Area labels')}</label>
+    <div class="row"><label>${T('Sub-area border')}<input id="m-sc" type="color" value="${esc(ms.subBorderColor)}"></label><label>${T('width')}<input id="m-sw" type="number" step="0.1" min="0" value="${esc(ms.subBorderWidth)}"></label></div>
+    <div class="row"><label>${T('Area shading')}${sel('m-fill', [['score', L('By average score')], ['none', L('None (borders only)')]], ms.regionFill)}</label><label>${T('Shading opacity')}<input id="m-fo" type="number" min="0" max="1" step="0.05" value="${esc(ms.fillOpacity)}"></label></div>
+    <div class="row"><label>${T('Facility point size')}<input id="m-ps" type="number" min="2" max="20" value="${esc(ms.pointSize)}"></label><label class="chk"><input type="checkbox" id="m-lab" ${ms.showLabels ? 'checked' : ''}> ${T('Area labels')}</label>
     <label class="chk"><input type="checkbox" id="m-un" ${ms.showUnassessed ? 'checked' : ''}> ${T('Show unassessed facilities')}</label></div>
     <h4>${T('Report look')}</h4>
     <p class="small muted">${T('Organisation line, title and footer are written in English here and translated through the interface translations.')}</p>
     <label>${T('Organisation line')}<input id="t-org" value="${esc(th.orgName)}"></label><label>${T('Report title')}<input id="t-title" value="${esc(th.reportTitle)}"></label><label>${T('Footer')}<input id="t-foot" value="${esc(th.footer)}"></label>
     <div class="row"><label>${T('Main colour')}<input id="t-acc" type="color" value="${esc(th.accent)}"></label><label>${T('Heading colour')}<input id="t-acc2" type="color" value="${esc(th.accent2)}"></label>
     <label>${T('Low')}<input id="t-low" type="color" value="${esc(th.bandColors.LOW)}"></label><label>${T('Developing')}<input id="t-dev" type="color" value="${esc(th.bandColors.DEV)}"></label><label>${T('Good')}<input id="t-good" type="color" value="${esc(th.bandColors.GOOD)}"></label><label>${T('Not assessed')}<input id="t-na" type="color" value="${esc(th.naColor)}"></label></div>
-    <label>${T('Font')}${sel('t-font', [['Segoe UI', 'Segoe UI'], ['Arial', 'Arial'], ['Calibri', 'Calibri'], ['Georgia', 'Georgia'], ['Roboto', 'Roboto'], ['Tahoma', 'Tahoma'], ['Noto Sans Arabic', 'Noto Sans Arabic']], th.font)}</label>
+    <label>${T('Font')}${sel('t-font', C.FONTS.map(f => [f, f]), th.font)}</label>
     <div class="row"><button class="btn secondary" id="m-preview">${T('Preview')}</button><button class="btn" id="m-save">${T('Save for all users')}</button><button class="btn secondary" id="m-reset">${T('Reset to defaults')}</button></div><div id="m-msg" class="small"></div>
    </div><div id="m-prev" style="margin-top:12px"></div></div></div>
   <div>
@@ -340,6 +341,9 @@ function renderSettings() {
    <label>${T('Call mode')}${sel('ai-mode', [['route', L('Through DHIS2 route (recommended)')], ['browser', L('Direct from browser (local LLM only)')]], st.mode || 'route')}</label></div>
    <div class="row"><button class="btn" id="ai-save-p">${T('Save provider')}</button><button class="btn secondary" id="ai-test">${T('Test connection')}</button></div><div id="ai-msg" class="small"></div>
    <div class="small muted">${T('Route')}: ${st.routeId ? esc(st.routeId) : T('not created')}${st.keySetAt ? ' · ' + T('key set') + ' ' + esc(st.keySetAt.slice(0, 10)) : ''}. ${T('A local LLM must be reachable from the DHIS2 server (see route.remote_servers_allowed in dhis.conf).')}</div></div></div>
+  <div class="card" style="margin-top:16px"><h3>${T('Access and security')}</h3>
+   <p class="small muted">${T('Saved settings can be read by users of this app and changed only by the user group CLEARPLUS_ADMIN. The AI route can be used only by the groups CLEARPLUS_ADMIN and CLEARPLUS_VIEWER.')}</p>
+   <div id="acc-msg" class="small">${T('Checking…')}</div><div class="row" style="margin-top:8px"><button class="btn secondary" id="acc-apply">${T('Apply access settings')}</button></div></div>
   <div class="card" style="margin-top:16px"><h3>${T('Questionnaire configuration')}</h3>
    <table><tr><td>${T('Version')}</td><td><b>${esc(cfg?.version || '–')}</b></td></tr><tr><td>${T('Rated items / context fields')}</td><td>${cfg ? cfg.items.length + ' / ' + cfg.context.length : '–'}</td></tr>
    <tr><td>${T('Red-flag items')}</td><td>${cfg ? cfg.items.filter(i => i.redFlag).length : '–'}</td></tr><tr><td>${T('Custom report templates')}</td><td>${(S.templates || []).length}</td></tr>
@@ -349,6 +353,14 @@ function renderSettings() {
    <div class="row"><input type="file" id="cfg-file" accept=".json"><button class="btn secondary" id="cfg-up">${T('Upload config')}</button><button class="btn secondary" id="cfg-dl">${T('Download current')}</button><button class="btn secondary" id="ind-save">${T('Save indicator settings')}</button></div><div id="cfg-msg" class="small"></div></div>
   </div></div>`;
   const msg = (id, t, ok) => { $('#' + id).innerHTML = `<span class="${ok ? 'pos' : 'neg'}">${esc(t)}</span>`; };
+  const showAccess = r => { const el = $('#acc-msg'); if (!el) return; const l = [];
+    if (r.missingGroups.length) l.push([0, L('User groups not found: {groups}. Import clearplus_user_groups.json, then apply the access settings.', { groups: r.missingGroups.join(', ') })]);
+    if (r.open.length) l.push([0, L('Access needs correcting for: {names}.', { names: r.open.join(', ') })]);
+    if (!l.length) l.push([1, L('Access is restricted as intended.')]);
+    el.innerHTML = l.map(([ok, t]) => `<div class="${ok ? 'pos' : 'neg'}">${esc(t)}</div>`).join(''); };
+  const accFail = e => { if ($('#acc-msg')) msg('acc-msg', L('Could not check access: {error}', { error: e.message }), false); };
+  C.checkAccess().then(showAccess).catch(accFail);
+  $('#acc-apply').onclick = async () => { const b = $('#acc-apply'); b.disabled = true; try { msg('acc-msg', L('Saving…'), true); showAccess(await C.applyAccess()); } catch (e) { accFail(e); } b.disabled = false; };
   $('#lang-sel').onchange = async e => { C.setLang(e.target.value); const ls = document.getElementById('lang-switch'); if (ls) ls.value = e.target.value; if (S.cfgSrc) { await C.localizeConfig(); S.results = {}; S.events.forEach(ev => { S.results[ev.event] = C.compute(ev); }); } renderSettings(); };
   $('#tr-open').onclick = () => openTranslations();
   $('#tr-pull').onclick = async () => {
@@ -361,21 +373,24 @@ function renderSettings() {
       msg('tr-pull-msg', L('{n} translated objects saved to dhis2_overrides.json.', { n: Object.keys(out).length }), true); }
     catch (e) { msg('tr-pull-msg', L('Save failed: {error}', { error: e.message }), false); } };
   const readLook = () => ({
-    map: { ...S.mapSettings, basemap: $('#m-basemap').value, customUrl: $('#m-url').value.trim(), customAttribution: $('#m-attr').value.trim(), opacity: +$('#m-op').value, height: +$('#m-h').value,
+    map: C.cleanMap({ ...S.mapSettings, basemap: $('#m-basemap').value, customUrl: $('#m-url').value.trim(), customAttribution: $('#m-attr').value.trim(), opacity: +$('#m-op').value, height: +$('#m-h').value,
       borderColor: $('#m-bc').value, borderWidth: +$('#m-bw').value, borderLevels: $('#m-l3').checked ? [2, 3] : [2], subBorderColor: $('#m-sc').value, subBorderWidth: +$('#m-sw').value,
-      regionFill: $('#m-fill').value, fillOpacity: +$('#m-fo').value, pointSize: +$('#m-ps').value, showLabels: $('#m-lab').checked, showUnassessed: $('#m-un').checked },
-    theme: { ...S.theme, orgName: $('#t-org').value, reportTitle: $('#t-title').value, footer: $('#t-foot').value, accent: $('#t-acc').value, accent2: $('#t-acc2').value, naColor: $('#t-na').value, font: $('#t-font').value,
-      bandColors: { LOW: $('#t-low').value, DEV: $('#t-dev').value, GOOD: $('#t-good').value } } });
+      regionFill: $('#m-fill').value, fillOpacity: +$('#m-fo').value, pointSize: +$('#m-ps').value, showLabels: $('#m-lab').checked, showUnassessed: $('#m-un').checked }),
+    theme: C.cleanTheme({ ...S.theme, orgName: $('#t-org').value, reportTitle: $('#t-title').value, footer: $('#t-foot').value, accent: $('#t-acc').value, accent2: $('#t-acc2').value, naColor: $('#t-na').value, font: $('#t-font').value,
+      bandColors: { LOW: $('#t-low').value, DEV: $('#t-dev').value, GOOD: $('#t-good').value } }) });
+  const urlBad = () => { const u = $('#m-url').value.trim(); return (u || $('#m-basemap').value === 'custom') && !C.tileUrl(u); };
   const preview = () => { const l = readLook(); S.mapSettings = l.map; S.theme = l.theme; C.applyTheme();
     if (!S.cfg || !S.events.length) return; $('#m-prev').innerHTML = renderScope({ kind: 'national' }, { name: L('Preview'), blocks: [{ t: 'map', height: 340 }] }); C.map.drawAll($('#m-prev')); };
   $('#m-preview').onclick = preview; ['m-basemap', 'm-fill', 'm-l3', 'm-lab', 'm-un'].forEach(id => $('#' + id).onchange = preview);
-  $('#m-save').onclick = async () => { try { preview(); await C.dsPut('map-settings', S.mapSettings); await C.dsPut('theme', S.theme); msg('m-msg', L('Saved for all users.'), true); } catch (e) { msg('m-msg', L('Save failed: {error}', { error: e.message }), false); } };
+  $('#m-save').onclick = async () => { try { if (urlBad()) throw new Error(L('The custom tile URL must start with https:// and contain {z}, {x} and {y}.')); preview(); await C.dsPut('map-settings', S.mapSettings); await C.dsPut('theme', S.theme); msg('m-msg', L('Saved for all users.'), true); } catch (e) { msg('m-msg', L('Save failed: {error}', { error: e.message }), false); } };
   $('#m-reset').onclick = async () => { S.mapSettings = { ...C.DEFAULT_MAP }; S.theme = clone(C.DEFAULT_THEME); C.applyTheme(); renderSettings(); };
   setTimeout(preview, 50);
   const prov = $('#ai-provider');
   prov.onchange = () => { const p = C.PROVIDERS[prov.value]; $('#ai-url').value = p.url; $('#ai-model').placeholder = p.placeholder; };
   $('#ai-save-p').onclick = async () => {
     try { const n = { ...st, provider: prov.value, url: $('#ai-url').value.trim(), model: $('#ai-model').value.trim(), temperature: +$('#ai-temp').value, language: 'auto', mode: $('#ai-mode').value, v12: true };
+      if (!C.PROVIDERS[n.provider] || !C.aiUrlOk(n.url)) throw new Error(L('The endpoint must be an https:// address (http:// only on a private network).'));
+      if (n.mode === 'browser' && (n.provider !== 'local' || !C.isLocalUrl(n.url))) throw new Error(L('Direct browser mode only accepts an address on this computer or a private network.'));
       const key = $('#ai-key').value.trim(); if (n.mode === 'route') n.routeId = await C.saveRoute(n, key, st); if (key) n.keySetAt = new Date().toISOString();
       await C.dsPut('ai-settings', n); S.aiSettings = n; msg('ai-msg', L('Saved.'), true); }
     catch (e) { msg('ai-msg', L('Save failed: {error}', { error: e.message }), false); } };
@@ -453,15 +468,18 @@ function bindTranslations(dlg) {
 
 // ------------------------------------------------------------------ shell
 function show(view) {
+  if (view === 'settings' && !C.isAdmin()) { if (S.cfg) view = 'reports'; else { $app().innerHTML = `<div class="empty">${esc(L('CLEAR+ is not configured yet. Ask a CLEAR+ administrator to load the configuration.'))}</div>`; return; } }
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
   if (view === 'settings') renderSettings(); else renderReports();
 }
 async function start() {
+  /* DHIS2 2.42+ shows the app inside the global shell, which already has the header bar: hide the app name there */
+  document.documentElement.classList.toggle('in-shell', window.self !== window.top);
   document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => show(b.dataset.view));
-  try { await C.boot(); bindLangSwitch(); if (!S.cfg) { show('settings'); $('#cfg-msg').innerHTML = `<span class="neg">${esc(L('No configuration in dataStore clearplus/config. Upload one.'))}</span>`; return; } show('reports'); }
+  try { await C.boot(); $('#tabs [data-view="settings"]').hidden = !C.isAdmin(); bindLangSwitch(); if (!S.cfg) { show('settings'); if ($('#cfg-msg')) $('#cfg-msg').innerHTML = `<span class="neg">${esc(L('No configuration in dataStore clearplus/config. Upload one.'))}</span>`; return; } show('reports'); }
   catch (e) { $app().innerHTML = `<div class="empty">${esc(L('Could not start: {error}', { error: e.message }))}</div>`; console.error(e); }
 }
-/* quick language switch in the top bar */
+/* quick language switch in the app's navigation row */
 function bindLangSwitch() {
   const el = document.getElementById('lang-switch'); if (!el) return;
   el.innerHTML = Object.entries(C.LANGS).map(([k, l]) => `<option value="${k}" ${k === C.lang() ? 'selected' : ''}>${esc(l.native)}</option>`).join('');

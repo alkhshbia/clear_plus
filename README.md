@@ -14,7 +14,7 @@ The app is available in English, French and Arabic.
 | | |
 |---|---|
 | **DHIS2 App Hub** | [CLEAR+ Readiness](https://apps.dhis2.org/app/868c7d6a-2869-4cfe-833a-d8dbd32ef533) by WHO EMRO. Submitted 15 Dec 2026 and waiting for approval by the DHIS2 core team; the link works once the app is approved. |
-| **App version** | 1.2.0 · DHIS2 2.41 or later (tested on 2.43.1) |
+| **App version** | 1.2.1 · DHIS2 2.43 (version 1.2.0 was tested on 2.43.1) |
 | **Questionnaire** | 1.0.0-pilot · 207 rated items and 79 context fields in 9 modules |
 | **Pilot** | Djibouti demo server, with dummy demonstration data only (8 fictitious assessments) |
 
@@ -44,8 +44,9 @@ The app is available in English, French and Arabic.
 
 ```
 app/          CLEAR+ Readiness app source (classic DHIS2 web app, manifest.webapp)
-release/      Installable app zip (clearplus-app-1.2.0.zip)
-metadata/     clearplus_metadata.json   program, data elements, option sets, sections, rules, translations (fr, ar)
+release/      Installable app zip (clearplus-app-1.2.1.zip)
+metadata/     clearplus_user_groups.json  the three user groups, imported once before the metadata
+              clearplus_metadata.json   program, data elements, option sets, sections, rules, translations (fr, ar)
               clearplus_config.json     app configuration, loaded into dataStore clearplus/config
               clearplus_test_events.json  8 dummy assessments for demonstration only (fictitious data)
 generator/    master.py (questionnaire source of truth), build.py (metadata + config generator), i18n/ (translations)
@@ -62,11 +63,33 @@ docs/         User guideline (md, pdf), implementation guide, questionnaire mast
 
 ## Install on a DHIS2 server
 
-1. **Import the metadata.** In the Import/Export app, choose *Metadata import* and import `metadata/clearplus_metadata.json`. Run a dry run first, then *Create and update*. The import contains no organisation units: assign the program to your facilities afterwards in the Maintenance app.
-2. **Install the app.** Either install *CLEAR+ Readiness* from the App Hub (App Management) once it is approved, or upload `release/clearplus-app-1.2.0.zip` in App Management.
-3. **Load the configuration.** Open CLEAR+ Readiness → Settings → *Upload config* and choose `metadata/clearplus_config.json`. You can also PUT it to `/api/dataStore/clearplus/config`.
-4. **Optional: AI provider.** In Settings → AI provider, choose the provider and model and enter the key. The app creates a DHIS2 route with a 60-second timeout.
-5. **Data entry.** Facilities enter assessments in the Capture app, under the program *CLEAR+ Facility Climate and Emergency Readiness Assessment*.
+1. **Import the user groups, once.** In the Import/Export app, import `metadata/clearplus_user_groups.json` with the strategy *Create*, then add users to the groups (see [Access and user groups](#access-and-user-groups)). Do not import this file again with an update strategy: it would empty the groups.
+2. **Import the metadata.** In the Import/Export app, choose *Metadata import* and import `metadata/clearplus_metadata.json`. Run a dry run first, then *Create and update*. The import contains no organisation units: assign the program to your facilities afterwards in the Maintenance app.
+3. **Install the app.** Either install *CLEAR+ Readiness* from the App Hub (App Management) once it is approved, or upload `release/clearplus-app-1.2.1.zip` in App Management. Add the app and its authority `CLEARPLUS_ADMIN` to the administrators' user role.
+4. **Load the configuration.** Open CLEAR+ Readiness → Settings → *Upload config* and choose `metadata/clearplus_config.json`. The app restricts access to each setting when it first saves it. If you load the configuration through the API instead, press *Apply access settings* in Settings → Access and security afterwards.
+5. **Optional: AI provider.** In Settings → AI provider, choose the provider and model and enter the key. The app creates a private DHIS2 route with a 60-second timeout, shared only with the CLEAR+ Administrators and Viewers groups.
+6. **Data entry.** Facilities enter assessments in the Capture app, under the program *CLEAR+ Facility Climate and Emergency Readiness Assessment*.
+
+## Access and user groups
+
+| User group (code) | Who | Programme metadata | Assessments | App settings (dataStore) | AI route |
+|---|---|---|---|---|---|
+| CLEAR+ Administrators (`CLEARPLUS_ADMIN`) | National programme or DHIS2 administrators | Edit | Read and write | Read and write | Use and edit |
+| CLEAR+ Data entry (`CLEARPLUS_DATA_ENTRY`) | Facility assessment teams | Read | Read and write | Read | None |
+| CLEAR+ Viewers (`CLEARPLUS_VIEWER`) | Regional and national report users | Read | Read | Read | Use |
+| Everyone else | | Read | None | None without access to the app | None |
+
+- **Contact details:** assessments include respondents' names and contact details (`FAC_CONTACTS`). Anyone in one of the three groups can read them, within their organisation units, so keep membership limited.
+- **User roles:** everyone who reads reports needs access to the CLEAR+ Readiness app in their role. Data entry users who also read reports need it too.
+- **Administrators need two things:** membership of `CLEARPLUS_ADMIN`, which lets them save, and the app authority `CLEARPLUS_ADMIN` in their role, which shows Settings. Users with `ALL` see Settings too. Setting up the AI provider also needs the DHIS2 authority to add routes.
+- **Other users:** they can read and export reports and generate AI drafts if they can use the route, but cannot save templates, recommendations or settings.
+
+### Upgrading from 1.2.0
+
+1. Import `metadata/clearplus_user_groups.json` **once**, with the strategy *Create*. Importing it again with an update strategy would empty the groups. Then add users to the groups.
+2. Import `metadata/clearplus_metadata.json` (dry run first, then *Create and update*). This replaces the old public access to assessments. The file holds no organisation units, so the import can clear the facilities assigned to the programme: note them first and assign them again afterwards if needed. It also replaces translations edited on the server, unless you regenerate the file with them first.
+3. Install `release/clearplus-app-1.2.1.zip`, and add the authority `CLEARPLUS_ADMIN` to the administrators' user role.
+4. Open Settings → **Access and security** and press **Apply access settings**. This corrects the saved settings and the AI route left by version 1.2.0. Then use **Test connection** to confirm that the AI provider still works.
 
 ## Languages
 
@@ -77,7 +100,7 @@ docs/         User guideline (md, pdf), implementation guide, questionnaire mast
 | App interface and report text | Built-in dictionary, plus dataStore overrides `clearplus/i18n-fr` and `clearplus/i18n-ar` | CLEAR+ app → Settings → Edit interface translations |
 
 - **Data collectors:** they see the form in their language when their DHIS2 database language is set to French or Arabic.
-- **App and reports:** these follow each user's interface language. The selector in the app's top bar overrides it.
+- **App and reports:** these follow each user's interface language. The selector in the app's navigation row overrides it.
 
 ## Changing the questionnaire
 
@@ -92,6 +115,20 @@ python generator/i18n/extract.py && python generator/i18n/make_ui.py   # only af
 
 Then import the new metadata and upload the new config in the app's Settings. Item UIDs are derived from item codes, so existing data stays linked.
 
+## External services
+
+| Service | When it is used | What is sent |
+|---|---|---|
+| Map tiles: Esri (default), OpenStreetMap, CARTO or a custom tile server | When a report with a map is opened. Choose *No basemap* in Settings to switch it off | Tile requests from the user's browser, which show the map area |
+| AI provider: OpenAI, Anthropic, DeepSeek, a local model or another compatible endpoint | Only if an administrator configures it | Computed summaries, through a DHIS2 route. A local model can also be called directly from the browser, on the same computer or a private network only |
+
+## Use of AI in development
+
+AI tools were used to build the app: they generated most of the app code, metadata generator, translations and documentation. WHO EMRO defined the requirements and directed the work. Checks were done by the developer at each stage.
+
+## Licence
+
+The code, metadata and documentation written for this project are released under the [BSD 3-Clause licence](LICENSE). The original CLEAR+ tool files in `docs/reference/` are not covered by it and stay under their owners' terms. The bundled libraries (docx, html2canvas, jsPDF) are under the MIT licence: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Notes
 

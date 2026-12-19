@@ -9,7 +9,7 @@ const H = (s, p) => C.th(s, p);
 const bandColor = b => b ? ({ LOW: 'var(--low)', DEV: 'var(--dev)', GOOD: 'var(--good)' }[b.code]) : 'var(--na)';
 const bandHex = b => b ? S.theme.bandColors[b.code] : S.theme.naColor;
 const bar = s => `<div class="bar"><span style="width:${s == null ? 0 : Math.max(2, s)}%;background:${bandColor(C.bandOf(s))}"></span></div>`;
-const bandTag = b => b ? `<span class="band ${b.code}">${esc(b.label)}</span>` : '<span class="muted">–</span>';
+const bandTag = b => b ? `<span class="band ${esc(b.code)}">${esc(b.label)}</span>` : '<span class="muted">–</span>';
 const riskTag = r => r ? `<span class="band ${r === 'Low' ? 'GOOD' : r === 'Medium' ? 'DEV' : 'LOW'}">${esc(L(r))}</span>` : '<span class="muted">–</span>';
 const heat = s => { const b = C.bandOf(s); return `<td class="r" style="background:${b ? ({ LOW: 'var(--lowbg)', DEV: 'var(--devbg)', GOOD: 'var(--goodbg)' }[b.code]) : '#f4f5f7'}">${pct(s)}</td>`; };
 const modName = c => (S.cfg.modules.find(m => m.code === c) || {}).name || c;

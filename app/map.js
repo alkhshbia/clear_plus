@@ -34,12 +34,12 @@ function labelPoint(g) {
 function placeholder(spec) {
   const id = 'map' + (++seq); spec.zoom = 0; spec.pan = [0, 0]; specs[id] = spec;
   const ms = C.S.mapSettings;
-  return `<div class="cmap" data-map="${id}" style="height:${spec.height || ms.height}px"></div>
-    ${spec.legend && spec.legend.length ? `<div class="legend">${spec.legend.map(l => `<span><i style="background:${l.color}"></i>${C.esc(l.label)}</span>`).join('')}</div>` : ''}`;
+  return `<div class="cmap" data-map="${id}" style="height:${C.esc(Number(spec.height) || ms.height)}px"></div>
+    ${spec.legend && spec.legend.length ? `<div class="legend">${spec.legend.map(l => `<span><i style="background:${C.esc(l.color)}"></i>${C.esc(l.label)}</span>`).join('')}</div>` : ''}`;
 }
 function draw(el) {
   const spec = specs[el.dataset.map]; if (!spec) return;
-  const ms = C.S.mapSettings, W = el.clientWidth || 800, H = spec.height || ms.height;
+  const ms = C.S.mapSettings, W = el.clientWidth || 800, H = Number(spec.height) || ms.height;
   const bb = bbox(spec.regions.map(r => r.geometry).concat(spec.subs || []), spec.points);
   if (!bb) { el.innerHTML = '<div class="muted" style="padding:20px">' + C.esc(C.t('No boundaries or coordinates available.')) + '</div>'; return; }
   const pad = 24, bw = lon2x(bb[2], 0) - lon2x(bb[0], 0), bh = lat2y(bb[1], 0) - lat2y(bb[3], 0);
@@ -57,14 +57,14 @@ function draw(el) {
         if (ty < 0 || ty >= n) continue;
         const x = ((tx % n) + n) % n, s = 'abc'[(x + ty) % 3];
         const url = bm.url.replace('{s}', s).replace('{z}', z).replace('{x}', x).replace('{y}', ty);
-        tiles += `<img class="tile" crossorigin="anonymous" src="${url}" style="left:${Math.round(tx * 256 - left)}px;top:${Math.round(ty * 256 - top)}px;opacity:${ms.opacity}" alt="">`;
+        tiles += `<img class="tile" crossorigin="anonymous" src="${C.esc(url)}" style="left:${Math.round(tx * 256 - left)}px;top:${Math.round(ty * 256 - top)}px;opacity:${C.esc(ms.opacity)}" alt="">`;
       }
   }
   const pathOf = g => rings(g).map(p => p.map(r => 'M' + r.map(c => P(c).join(' ')).join('L') + 'Z').join('')).join('');
-  const subs = (spec.subs || []).map(g => `<path d="${pathOf(g)}" fill="none" stroke="${ms.subBorderColor}" stroke-width="${ms.subBorderWidth}" stroke-dasharray="3 2"/>`).join('');
-  const regs = spec.regions.map(r => `<path d="${pathOf(r.geometry)}" fill="${r.fill || 'none'}" fill-opacity="${r.fill ? ms.fillOpacity : 0}" stroke="${ms.borderColor}" stroke-width="${ms.borderWidth}"><title>${C.esc(r.name + (r.tip ? ': ' + r.tip : ''))}</title></path>`).join('');
+  const subs = (spec.subs || []).map(g => `<path d="${pathOf(g)}" fill="none" stroke="${C.esc(ms.subBorderColor)}" stroke-width="${C.esc(ms.subBorderWidth)}" stroke-dasharray="3 2"/>`).join('');
+  const regs = spec.regions.map(r => `<path d="${pathOf(r.geometry)}" fill="${C.esc(r.fill || 'none')}" fill-opacity="${C.esc(r.fill ? ms.fillOpacity : 0)}" stroke="${C.esc(ms.borderColor)}" stroke-width="${C.esc(ms.borderWidth)}"><title>${C.esc(r.name + (r.tip ? ': ' + r.tip : ''))}</title></path>`).join('');
   const pts = (spec.points || []).slice().sort((a, b) => (a.r || 0) - (b.r || 0)).map(p => { const [x, y] = P([p.lon, p.lat]);
-    return `${p.ring ? `<circle cx="${x}" cy="${y}" r="${(p.r || ms.pointSize) + 5}" fill="none" stroke="#111" stroke-width="2"/>` : ''}<circle cx="${x}" cy="${y}" r="${p.r || ms.pointSize}" fill="${p.color}" stroke="#fff" stroke-width="1.5"><title>${C.esc(p.title)}</title></circle>`; }).join('');
+    return `${p.ring ? `<circle cx="${x}" cy="${y}" r="${C.esc(Number(p.r || ms.pointSize) + 5)}" fill="none" stroke="#111" stroke-width="2"/>` : ''}<circle cx="${x}" cy="${y}" r="${C.esc(p.r || ms.pointSize)}" fill="${C.esc(p.color)}" stroke="#fff" stroke-width="1.5"><title>${C.esc(p.title)}</title></circle>`; }).join('');
   const labels = ms.showLabels ? spec.regions.map(r => { const lp = labelPoint(r.geometry); if (!lp) return ''; const [x, y] = P(lp);
     return `<text x="${x}" y="${y}" text-anchor="middle" class="maplbl">${C.esc(r.name)}</text>`; }).join('') : '';
   el.innerHTML = `<div class="tiles">${tiles}</div><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${regs}${subs}${pts}${labels}</svg>
